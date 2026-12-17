@@ -7,8 +7,8 @@
 <meta name="description" content="Syl Foisy, PhD Candidate in Atmospheric Science at NASA GISS / Columbia University.">
 <meta name="theme-color" content="#ffffff">
 
-<link rel="icon" type="image/png" href="sf_web.png">
-<link rel="apple-touch-icon" href="sf_web.png">
+<link rel="icon" type="image/png" href="iceland.png">
+<link rel="apple-touch-icon" href="iceland.png">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sylfoisy.com/">
@@ -26,37 +26,45 @@
 :root{
   --ink:#3a1f17;
   --muted:#6e5a53;
-  --link:#1d3f8a;
+  --link:#1b3e8c;
   --rule:rgba(0,0,0,.12);
+  /* Two quiet background tones that alternate down the page, one accent colour for titles */
   --hero-bg:#d9d9d9;
-  --about-bg:#e2e8f2;  --about-h:#1b3e8c;
-  --news-bg:#f3edfd;   --news-h:#3b1a8c;
-  --sci-bg:#e4efe9;    --sci-h:#1f5a48;
-  --proj-bg:#fbf2e8;   --proj-h:#a63c1c;
-  --media-bg:#ffffff;  --media-h:#1c1a1a;
-  --chat-bg:#1b3e8c;   --chat-h:#f6d98a;  --chat-ink:#e7ecf6;
+  --tone-a:#e4e9f2;   /* pale blue */
+  --tone-b:#f3f1ec;   /* warm stone */
+  --accent:#1b3e8c;   /* navy: titles, links, the contact band */
+  --about-bg:var(--tone-a);  --about-h:var(--accent);
+  --news-bg:var(--tone-b);   --news-h:var(--accent);
+  --sci-bg:var(--tone-a);    --sci-h:var(--accent);
+  --proj-bg:var(--tone-b);   --proj-h:var(--accent);
+  --media-bg:var(--tone-a);  --media-h:var(--accent);
+  --chat-bg:var(--accent);   --chat-h:#ffffff;  --chat-ink:#dfe6f3;
   --display:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --font:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wrap:72rem;
   --pad:clamp(1.5rem, 5.5vw, 3.5rem);
+  --gutter:clamp(1rem, 7vw, 7rem);  /* white margin on either side of the page */
+  --frame:84rem;
+  --inset:clamp(1.5rem,6vw,5.5rem);  /* text inset inside each band */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.65 var(--font);font-optical-sizing:none;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;padding:0 var(--gutter);background:#fff;color:var(--ink);font:400 1.0625rem/1.65 var(--font);font-optical-sizing:none;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:.18em}
 p{margin:0 0 1.1rem}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.wrap{padding:0 var(--inset)}
 
 /* Big section titles, as in the mock-up */
 h2{margin:0 0 2.25rem;font:800 clamp(2.6rem,6vw,4.25rem)/1 var(--display);letter-spacing:-.035em}
 section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.hero,main > section{max-width:var(--frame);margin-left:auto;margin-right:auto}
 section > .wrap > :last-child{margin-bottom:0}
 
 /* ---------- 1. Header ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:min(100vh,46rem);background:var(--hero-bg)}
-.hero-text{position:relative;display:flex;flex-direction:column;padding:clamp(2.25rem,6vw,4.5rem) var(--pad) clamp(2.5rem,6vw,4.5rem) max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)))}
+.hero-text{position:relative;display:flex;flex-direction:column;padding:clamp(2.25rem,6vw,4.5rem) var(--pad) clamp(2.5rem,6vw,4.5rem) var(--inset)}
 .hero h1{margin:0;font:800 clamp(4rem,11vw,8.5rem)/.9 var(--display);letter-spacing:-.035em;color:#000}
 .hero h1 span{display:block}
 .tagline{margin:1.5rem 0 0;font-size:clamp(.9rem,1.4vw,1.05rem);line-height:1.5;text-transform:uppercase;color:#4a2216}
@@ -67,7 +75,7 @@ section > .wrap > :last-child{margin-bottom:0}
 .btn.ghost:hover{background:#555;color:#fff}
 .hero-photo{position:relative;overflow:hidden;background:#cfcfcf}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.lang-home{position:absolute;top:clamp(1.25rem,3vw,2rem);right:var(--pad);--lang-ink:#444;--lang-bg:transparent;--lang-line:rgba(0,0,0,.25)}
+.lang-home{position:absolute;top:clamp(1.25rem,3vw,2rem);right:clamp(1rem,3vw,2rem);--lang-ink:#444;--lang-bg:transparent;--lang-line:rgba(0,0,0,.25)}
 .lang-home .lang-btn{font-family:var(--font);-webkit-backdrop-filter:none;backdrop-filter:none}
 .lang-home .lang-pop button{font-family:var(--font)}
 
@@ -82,8 +90,8 @@ section > .wrap > :last-child{margin-bottom:0}
 #news{background:var(--news-bg)}
 #news h2{color:var(--news-h)}
 .news{list-style:none;margin:0;padding:0;max-width:52rem}
-.news li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem;padding:.8rem 0;border-top:1px solid rgba(59,26,140,.12)}
-.news li:last-child{border-bottom:1px solid rgba(59,26,140,.12)}
+.news li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+.news li:last-child{border-bottom:1px solid var(--rule)}
 .news time{color:var(--muted);white-space:nowrap}
 .news.collapsed li:nth-child(n+4){display:none}
 .more{margin:1.25rem 0 0}
@@ -92,31 +100,45 @@ section > .wrap > :last-child{margin-bottom:0}
 /* ---------- 4. Science ---------- */
 #science{background:var(--sci-bg)}
 #science h2{color:var(--sci-h)}
-#science a{color:var(--sci-h);text-decoration:underline;text-decoration-color:rgba(31,90,72,.35);text-underline-offset:.18em}
-.sci-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,6vw,5rem);align-items:start}
-.sci-grid .lead{font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.55}
-figure{margin:0}
-.fig-media{width:100%;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
-figcaption{margin-top:.75rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
-.paper{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(31,90,72,.2);font-size:.975rem}
-.paper .k{display:block;margin-bottom:.15rem;font-size:.95rem;color:var(--muted)}
-
+.sci-intro{max-width:46rem;font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6;margin-bottom:2.5rem}
+.pubs{list-style:none;margin:0;padding:0;max-width:52rem}
+.pubs li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+.pubs li:last-child{border-bottom:1px solid var(--rule)}
+.pubs .au{display:block}
+.pubs .me{font-weight:700}
+.pubs .ti{display:block;font-weight:500}
+.pubs .ve{display:block;color:var(--muted);font-style:italic}
+.pubs .ve a{font-style:normal}
 /* ---------- 5. Projects ---------- */
 #projects{background:var(--proj-bg)}
 #projects h2{color:var(--proj-h)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.9rem,2vw,1.5rem)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
 .card{display:block;color:var(--ink)}
 .card:hover{text-decoration:none}
-.card .pic{overflow:hidden;aspect-ratio:356/430;background:#eee}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card .pic{overflow:hidden;aspect-ratio:4/5;background:#e6e3dc}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.04)}
-.card .k{display:block;margin-top:.85rem;font-size:.9rem;color:var(--muted)}
-.card .t{display:block;margin-top:.2rem;font-weight:500;line-height:1.35}
-.card:hover .t{text-decoration:underline;text-underline-offset:.18em}
-.films{margin-top:2.25rem}
-.films a{color:var(--proj-h);font-weight:500}
+.card .t{display:block;margin-top:.85rem;font:800 1.15rem/1.2 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.card .t::after{content:" \2192";font-family:var(--font);font-weight:400;opacity:0;transition:opacity .2s}
+.card:hover .t::after{opacity:1}
+.card .s{display:block;margin-top:.2rem;font-size:.95rem;color:var(--muted)}
+button.card{all:unset;display:block;cursor:pointer;color:var(--ink)}
+button.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.card[aria-expanded="true"] .pic{box-shadow:0 0 0 3px var(--accent)}
+.card[aria-expanded="true"] .t::after{content:" \2193";opacity:1}
+.proj-panel{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:clamp(2rem,4vw,3rem);border-top:2px solid var(--accent);scroll-margin-top:1.5rem;animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .proj-panel{animation:none} }
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.panel-head h3{margin:0;font:800 clamp(1.9rem,4.5vw,2.9rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.panel-x{background:none;border:0;padding:.25rem 0;font:inherit;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.proj-panel .intro{max-width:44rem;margin:1rem 0 2rem;font-size:1.125rem}
+h3.sub{margin:2.75rem 0 1.1rem;font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.cards3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:48rem}
+.proj-panel video{width:100%;max-width:52rem}
+@media (max-width:720px){ .cards3{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
-/* ---------- 6. Media ---------- */
+/* ---------- 6. Photo grids (inside the project panels) ---------- */
 #media{background:var(--media-bg)}
 #media h2{color:var(--media-h)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem)}
@@ -142,7 +164,7 @@ a.ov-link:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-
 /* ---------- 7. Let's chat ---------- */
 #contact{background:var(--chat-bg);color:var(--chat-ink);padding-bottom:0}
 #contact h2{color:var(--chat-h)}
-.chat-grid{display:grid;grid-template-columns:repeat(5,max-content);gap:1rem clamp(2rem,5vw,4rem)}
+.chat-grid{display:flex;flex-wrap:wrap;gap:1.25rem clamp(2rem,5vw,4rem)}
 .chat-grid .k{display:block;font-weight:700;color:#fff}
 .chat-grid a{color:var(--chat-ink)}
 .chat-grid a:hover{color:#fff}
@@ -169,12 +191,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margi
 /* ---------- Tablet and phone ---------- */
 @media (max-width:860px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sci-grid{grid-template-columns:minmax(0,1fr)}
-  .chat-grid{grid-template-columns:repeat(2,max-content)}
 }
 @media (max-width:720px){
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .hero-text{padding:calc(2.25rem + env(safe-area-inset-top)) var(--pad) 2.25rem}
+  .hero-text{padding:calc(2.25rem + env(safe-area-inset-top)) var(--inset) 2.25rem}
   .hero-btns{padding-top:2rem}
   .hero-photo{aspect-ratio:4/5}
   .about-grid{grid-template-columns:minmax(0,1fr)}
@@ -183,7 +203,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margi
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:420px){
-  .chat-grid{grid-template-columns:minmax(0,1fr)}
+  .chat-grid > div{flex:0 0 calc(50% - 1rem)}
   .btn{padding:.9rem 1.8rem}
 }
 
@@ -310,65 +330,37 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   <section id="science">
     <div class="wrap">
       <h2 class="rv">Science</h2>
-      <div class="sci-grid">
-        <div class="rv d1">
-          <p class="lead">I use satellite data from NASA's PACE mission and NASA GISS ModelE climate model simulations to study the evolution of aerosol microphysical properties, and how they influence cloud formation.</p>
-          <p>I'm advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
-          <p class="paper"><span class="k">First paper, in review:</span><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">Mutual constraints on global aerosol composition from novel PACE data and ModelE</a></p>
-        </div>
-        <figure class="vid-fig rv d2">
-          <video class="fig-media" src="new_aerosol.mp4" muted loop playsinline preload="metadata" aria-label="Animation of global aerosol composition"></video>
-          <figcaption>Animation I made of aerosol composition across the globe for one week in April 2024, as simulated by <a href="https://www.giss.nasa.gov/tools/modelE/" target="_blank" rel="noopener">NASA GISS ModelE</a>.</figcaption>
-        </figure>
-      </div>
+      <p class="sci-intro rv d1">I use satellite data from NASA's PACE mission and NASA GISS ModelE climate model simulations to study the evolution of aerosol microphysical properties, and how they influence cloud formation. I'm advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
+      <!-- Papers, newest first. Copy an <li> to add one; put your own name in <span class="me">. -->
+      <ul class="pubs rv d2">
+        <li>
+          <span class="au"><span class="me">S. Foisy</span>, S. Bauer, K. Tsigaridis, O. Hasekamp &amp; G. Fu,</span>
+          <span class="ti">Mutual constraints on global aerosol composition from novel PACE data and ModelE</span>
+          <span class="ve">EGUsphere (in review) <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">[preprint]</a></span>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
       <h2 class="rv">Projects</h2>
+      <!-- One card per project; each opens its own page. -->
+      <!-- One card per project. Clicking a card opens its panel below the cards;
+           each panel can be linked to directly, e.g. sylfoisy.com/#snow -->
       <div class="cards">
-        <a class="card rv" href="blog.html">
-          <div class="pic"><img src="walk_blog.jpg" alt="Syl speaking at a press conference outside the U.S. Capitol" style="object-position:50% 50%" loading="lazy" decoding="async"></div>
-          <span class="k">2026</span><span class="t">Walking 250 miles from NYC to DC</span>
-        </a>
-        <a class="card rv d1" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener">
-          <div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div>
-          <span class="k">85.3M views on TikTok</span><span class="t">How to make the best airplane</span>
-        </a>
-        <a class="card rv d2" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener">
-          <div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div>
-          <span class="k">86.4M views on TikTok</span><span class="t">Guess the song</span>
-        </a>
-        <a class="card rv d3" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener">
-          <div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div>
-          <span class="k">77.4M views on TikTok</span><span class="t">How to make a flying paper butterfly</span>
-        </a>
+        <button type="button" class="card rv" data-open="snow" aria-expanded="false" aria-controls="p-snow"><div class="pic"><img src="snow4.png" alt="A 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><span class="t">Snow sculpting</span><span class="s">Snowmen up to 24 feet tall</span></button>
+        <a class="card rv d1" href="walk.html"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t">Long-distance walking</span><span class="s">250 miles, NYC to DC</span></a>
+        <button type="button" class="card rv d2" data-open="talks" aria-expanded="false" aria-controls="p-talks"><div class="pic"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:12% 50%" loading="lazy" decoding="async"></div><span class="t">Science talks</span><span class="s">Conferences and public talks</span></button>
+        <button type="button" class="card rv d3" data-open="science-videos" aria-expanded="false" aria-controls="p-science-videos"><div class="pic"><img src="hour_0.png" alt="Weather and Climate Livestream" style="object-position:30% 50%" loading="lazy" decoding="async"></div><span class="t">Science videos</span><span class="s">Animations and livestreams</span></button>
+        <button type="button" class="card rv" data-open="paper" aria-expanded="false" aria-controls="p-paper"><div class="pic"><img src="origami.png" alt="1,000 paper cranes" loading="lazy" decoding="async"></div><span class="t">Paper folding</span><span class="s">Airplanes, butterflies, cranes</span></button>
+        <button type="button" class="card rv d1" data-open="social" aria-expanded="false" aria-controls="p-social"><div class="pic"><img src="best_plane.png" alt="A TikTok video of a paper airplane" loading="lazy" decoding="async"></div><span class="t">Social media</span><span class="s">2.4 billion views on TikTok</span></button>
+        <button type="button" class="card rv d2" data-open="music" aria-expanded="false" aria-controls="p-music"><div class="pic"><img src="guess.png" alt="A TikTok video: guess the song" loading="lazy" decoding="async"></div><span class="t">Music making</span><span class="s">Violin and music videos</span></button>
       </div>
-      <p class="films rv">I also film and edit music videos with Gretchen Koehler: <a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">see the Koehler•Foisy films</a>.</p>
-    </div>
-  </section>
-
-  <section id="media">
-    <div class="wrap">
-      <h2 class="rv">Media</h2>
-      <!-- Newest first. Each tile is one picture; hovering shows where it was covered.
-           To add one: copy a tile block. data-outlet, data-title and data-href are the
-           outlet, the headline and the article's link (leave data-href empty if there is none). -->
-      <div class="rv d1">
-    <div class="gallery" id="gallery">
-      <div class="tile" data-src="agu26.jpg" data-outlet="AGU Annual Meeting" data-title="Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE" data-where="San Francisco, CA · 2026" data-href="">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl giving an invited talk at AGU"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:0% 50%" loading="lazy" decoding="async"></button>
-        <div class="ov"><div class="ov-link"><span class="o">AGU Annual Meeting</span><span class="t">Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE</span><span class="w">San Francisco, CA · 2026</span></div></div>
-      </div>
-      <div class="tile" data-src="ssc_talk.jpg" data-outlet="Hudson River Park Wetlab" data-cta="Open the event page" data-title="Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow" data-where="Manhattan, NY · 2026" data-href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl giving a talk at Secret Science Club"><img src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener"><span class="o">Hudson River Park Wetlab</span><span class="t">Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow</span><span class="w">Manhattan, NY · 2026</span></a></div>
-      </div>
-      <div class="tile" data-src="insidenews.png" data-outlet="Inside Climate News" data-title="A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather" data-where="Washington, DC · 2026" data-href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl with two others in Washington, DC"><img src="insidenews.png" alt="Syl with two others in Washington, DC" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/" target="_blank" rel="noopener"><span class="o">Inside Climate News</span><span class="t">A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather</span><span class="w">Washington, DC · 2026</span></a></div>
-      </div>
+      <div class="proj-panel" id="p-snow" hidden>
+        <div class="panel-head"><h3>Snow sculpting</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Snow sculpting">Close &times;</button></div>
+        <p class="intro">Every big snowfall is an excuse to build something enormous. My sculptures have reached 24 feet tall, and a few of them made the news.</p>
+    <div class="gallery" >
       <div class="tile" data-src="snow2.png" data-outlet="Columbia Spectator" data-title="Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm" data-where="Manhattan, NY · 2026" data-href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/">
         <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Manhattan, NY"><img src="snow2.png" alt="Giant snowman in Manhattan, NY" loading="lazy" decoding="async"></button>
         <div class="ov"><a class="ov-link" href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener"><span class="o">Columbia Spectator</span><span class="t">Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm</span><span class="w">Manhattan, NY · 2026</span></a></div>
@@ -385,15 +377,98 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Williamstown, MA"><img src="snow7.png" alt="Giant snowman in Williamstown, MA" loading="lazy" decoding="async"></button>
         <div class="ov"><a class="ov-link" href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener"><span class="o">NEWS10</span><span class="t">The Upside: Williams College student creates 15 foot snowman</span><span class="w">Williamstown, MA · 2022</span></a></div>
       </div>
-      <div class="tile" data-src="snow3.png" data-outlet="North Country Public Radio" data-title="Got big snow? Build a snowman!" data-where="Potsdam, NY · 2021" data-href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman">
-        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="snow3.png" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
+      <div class="tile" data-src="potsdam_snow.jpg" data-outlet="North Country Public Radio" data-title="Got big snow? Build a snowman!" data-where="Potsdam, NY · 2021" data-href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman">
+        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="potsdam_snow.jpg" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
         <div class="ov"><a class="ov-link" href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener"><span class="o">North Country Public Radio</span><span class="t">Got big snow? Build a snowman!</span><span class="w">Potsdam, NY · 2021</span></a></div>
       </div>
+      <div class="tile" data-src="snow6.png" data-outlet="" data-title="Snow sculpture at night" data-where="" data-href="">
+        <button type="button" class="tile-open" aria-label="Open photo: Lit-up snow sculpture at night"><img src="snow6.png" alt="Lit-up snow sculpture at night" loading="lazy" decoding="async"></button>
+        <div class="ov"><div class="ov-link"><span class="t">Snow sculpture at night</span><span class="w"></span></div></div>
+      </div>
+    </div>
+      </div>
+      <div class="proj-panel" id="p-talks" hidden>
+        <div class="panel-head"><h3>Science talks</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Science talks">Close &times;</button></div>
+        <p class="intro">I love talking about aerosols and clouds, whether to a conference room of atmospheric scientists or a crowd at a pier on the Hudson.</p>
+    <div class="gallery" >
+      <div class="tile" data-src="agu26.jpg" data-outlet="AGU Annual Meeting" data-title="Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE" data-where="San Francisco, CA · 2026" data-href="">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl giving an invited talk at AGU"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:0% 50%" loading="lazy" decoding="async"></button>
+        <div class="ov"><div class="ov-link"><span class="o">AGU Annual Meeting</span><span class="t">Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE</span><span class="w">San Francisco, CA · 2026</span></div></div>
+      </div>
+      <div class="tile" data-src="ssc_talk.jpg" data-outlet="Hudson River Park Wetlab" data-cta="Open the event page" data-title="Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow" data-where="Manhattan, NY · 2026" data-href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl giving a talk at Secret Science Club"><img src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener"><span class="o">Hudson River Park Wetlab</span><span class="t">Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow</span><span class="w">Manhattan, NY · 2026</span></a></div>
+      </div>
+      <div class="tile" data-src="insidenews.png" data-outlet="Inside Climate News" data-title="A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather" data-where="Washington, DC · 2026" data-href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl with two others in Washington, DC"><img src="insidenews.png" alt="Syl with two others in Washington, DC" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/" target="_blank" rel="noopener"><span class="o">Inside Climate News</span><span class="t">A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather</span><span class="w">Washington, DC · 2026</span></a></div>
+      </div>
+    </div>
+    <h3 class="sub">Talks</h3>
+    <ul class="pubs">
+      <li><span class="ti">Invited talk, American Geophysical Union Annual Meeting</span><span class="ve">San Francisco, CA · December 2026</span></li>
+      <li><span class="ti">AeroCom Workshop</span><span class="ve">Fukuoka, Japan · October 2026</span></li>
+      <li><span class="ti"><a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Invited talk, Secret Science Club at the Hudson River Park Wetlab</a></span><span class="ve">Manhattan, NY · September 2026</span></li>
+      <li><span class="ti">Invited talk, NASA Goddard Space Flight Center</span><span class="ve">Greenbelt, MD · March 2026</span></li>
+      <li><span class="ti">American Geophysical Union Annual Meeting</span><span class="ve">New Orleans, LA · December 2025</span></li>
+      <li><span class="ti">AeroCom Workshop, Université Paris-Saclay</span><span class="ve">France · October 2025</span></li>
+    </ul>
+      </div>
+      <div class="proj-panel" id="p-science-videos" hidden>
+        <div class="panel-head"><h3>Science videos</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Science videos">Close &times;</button></div>
+        <p class="intro">Short animations and livestreams about the atmosphere, made to show what the data actually look like.</p>
+    <h3 class="sub">Aerosols around the globe</h3>
+    <figure class="vid-fig">
+      <video class="fig-media" src="new_aerosol.mp4" muted loop playsinline preload="metadata" aria-label="Animation of global aerosol composition"></video>
+      <figcaption>Animation I made of aerosol composition across the globe for one week in April 2024, as simulated by <a href="https://www.giss.nasa.gov/tools/modelE/" target="_blank" rel="noopener">NASA GISS ModelE</a>.</figcaption>
+    </figure>
+    <h3 class="sub">Weather &amp; Climate Livestream</h3>
+    <p style="max-width:44rem">I'm part of the team behind the Weather &amp; Climate Livestream, where scientists share their work live. <a href="https://bsky.app/profile/wclivestream.bsky.social" target="_blank" rel="noopener">Follow it on Bluesky</a>.</p>
+    <img src="hour_0.png" alt="Weather and Climate Livestream screenshot" style="width:100%;max-width:52rem" loading="lazy" decoding="async">
+    <!-- To add the YouTube Shorts channel: put a link here, e.g. <p><a href="https://www.youtube.com/@...">YouTube Shorts</a></p> -->
+      </div>
+      <div class="proj-panel" id="p-paper" hidden>
+        <div class="panel-head"><h3>Paper folding</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Paper folding">Close &times;</button></div>
+        <p class="intro">A sheet of paper and a little aerodynamics go a long way. My paper airplane and paper butterfly videos have been watched hundreds of millions of times.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener"><div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make the best airplane</span><span class="s">85.3M views on TikTok</span></a>
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener"><div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make a flying paper butterfly</span><span class="s">77.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">1,000 paper cranes</h3>
+    <div class="gallery" >
       <div class="tile" data-src="origami.png" data-outlet="The Williams Record" data-title="1,000 paper cranes and a welding project: one entry’s First Days activity" data-where="Williamstown, MA · 2020" data-href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/">
         <button type="button" class="tile-open" aria-label="Open photo: 1,000 paper cranes in Williamstown, MA"><img src="origami.png" alt="1,000 paper cranes in Williamstown, MA" loading="lazy" decoding="async"></button>
         <div class="ov"><a class="ov-link" href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener"><span class="o">The Williams Record</span><span class="t">1,000 paper cranes and a welding project: one entry’s First Days activity</span><span class="w">Williamstown, MA · 2020</span></a></div>
       </div>
     </div>
+      </div>
+      <div class="proj-panel" id="p-social" hidden>
+        <div class="panel-head"><h3>Social media</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Social media">Close &times;</button></div>
+        <p class="intro">My TikTok videos, mostly paper airplanes and paper crafts, have 2.4 billion views.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener"><div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make the best airplane</span><span class="s">85.3M views on TikTok</span></a>
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener"><div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make a flying paper butterfly</span><span class="s">77.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Find me</h3>
+    <ul class="pubs">
+      <li><span class="ti"><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></span><span class="ve">@syl_foisy · 2.4 billion views</span></li>
+      <li><span class="ti"><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></span><span class="ve">@syl-foisy.bsky.social</span></li>
+      <li><span class="ti"><a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Reddit AMA</a></span><span class="ve">I hosted an AMA about climate and weather science, May 2026</span></li>
+    </ul>
+      </div>
+      <div class="proj-panel" id="p-music" hidden>
+        <div class="panel-head"><h3>Music making</h3><button type="button" class="panel-x" data-close-panel aria-label="Close Music making">Close &times;</button></div>
+        <p class="intro">I play violin, and I film and edit music videos with Gretchen Koehler in the St. Lawrence River Valley.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Koehler•Foisy films</h3>
+    <ul class="pubs">
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/2470669033241387/" target="_blank" rel="noopener">Viva La Vida · Coldplay</a></span><span class="ve">The Munter Trail, Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/317870526092954/" target="_blank" rel="noopener">Good to Be Alive · Andy Grammer</a></span><span class="ve">Featuring the murals of Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">All of our films</a></span><span class="ve">On the Koehler•Foisy Films page</span></li>
+    </ul>
       </div>
     </div>
   </section>
@@ -407,6 +482,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <div><span class="k">Research</span><a href="https://scholar.google.com/citations?user=y4Nk1cAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
         <div><span class="k">Work</span><a href="https://www.linkedin.com/in/syl-foisy-955b1b311/" target="_blank" rel="noopener">LinkedIn</a></div>
         <div><span class="k">Videos</span><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></div>
+        <div><span class="k">Social</span><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></div>
         <div><span class="k">CV</span><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">Download</a></div>
       </div>
       <footer>
@@ -449,17 +525,42 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   els.forEach(function(el){ io.observe(el); });
 })();
 
-/* News: first three entries, the rest open in place */
+/* News: the first three show; "See all news" opens the rest in place */
 (function(){
   var list = document.getElementById('newsList'), btn = document.getElementById('newsMore');
   if(!list || !btn) return;
-  if(list.children.length <= 3){ btn.parentNode.hidden = true; return; }   // nothing hidden, so no button
+  if(list.children.length <= 3){ btn.parentNode.hidden = true; return; }
   btn.hidden = false;
-  btn.addEventListener('click', function(){
-    var open = list.classList.toggle('collapsed') === false;
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Show less' : 'See all news';
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#newsMore'); if(!b) return;
+    var l = document.getElementById('newsList'), open = l.classList.toggle('collapsed') === false;
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'See all news';
   });
+})();
+
+/* Projects: a card opens its panel under the cards (one at a time). The address bar gets
+   #snow, #talks, etc., so a project can be linked to directly. */
+(function(){
+  function panels(){ return [].slice.call(document.querySelectorAll('.proj-panel')); }
+  function open(key, scroll){
+    panels().forEach(function(p){ p.hidden = p.id !== 'p-' + key; });
+    document.querySelectorAll('.card[data-open]').forEach(function(c){ c.setAttribute('aria-expanded', c.dataset.open === key); });
+    var p = document.getElementById('p-' + key);
+    if(p){ try{ history.replaceState(null, '', '#' + key); }catch(err){} if(scroll) p.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  function closeAll(){
+    panels().forEach(function(p){ p.hidden = true; });
+    document.querySelectorAll('.card[data-open]').forEach(function(c){ c.setAttribute('aria-expanded', 'false'); });
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(err){}
+  }
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var c = e.target.closest('.card[data-open]');
+    if(c){ if(c.getAttribute('aria-expanded') === 'true') closeAll(); else open(c.dataset.open, true); return; }
+    if(e.target.closest('[data-close-panel]')){ closeAll(); document.getElementById('projects').scrollIntoView({behavior:'smooth'}); }
+  });
+  var h = location.hash.slice(1);
+  if(h && document.getElementById('p-' + h)) open(h, true);
 })();
 
 /* Aerosol animation plays only while on screen; reduced-motion users get controls */
@@ -501,12 +602,11 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   });
 })();
 
-/* Media viewer: built from the tiles themselves. The picture opens here; the words on a
-   picture (shown on hover) go straight to the article. */
+/* Photo viewer: a photo opens large; the arrows step through the other photos of the same
+   project. The words on a photo (shown on hover) go straight to the article. */
 (function(){
-  var tiles = [].slice.call(document.querySelectorAll('#gallery .tile'));
-  var dlg = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), i = 0;
-  if(!dlg.showModal || !tiles.length) return;
+  var dlg = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), tiles = [], i = 0;
+  if(!dlg || !dlg.showModal) return;
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
   function show(n){
     i = (n + tiles.length) % tiles.length;
@@ -515,8 +615,9 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     cap.innerHTML = '';
     if(d.outlet) cap.appendChild(el('span', 'o', d.outlet));
     cap.appendChild(el('span', 't', d.title));
-    cap.appendChild(el('span', 'w', d.where));
-    var cn = document.getElementById('lbCount'); if(cn) cn.textContent = (i + 1) + ' / ' + tiles.length;
+    if(d.where) cap.appendChild(el('span', 'w', d.where));
+    var cn = document.getElementById('lbCount'); if(cn) cn.textContent = tiles.length > 1 ? (i + 1) + ' / ' + tiles.length : '';
+    dlg.querySelectorAll('.lb-arrow').forEach(function(a){ a.hidden = tiles.length < 2; });
     var go = document.getElementById('lbGo'); go.innerHTML = '';
     if(d.href){
       var a = el('a', 'go', (d.cta || (d.outlet ? 'Read the article' : 'Open the page')) + ' \u2197');
@@ -524,7 +625,11 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       go.appendChild(a);
     }
   }
-  tiles.forEach(function(t, k){ t.querySelector('.tile-open').addEventListener('click', function(){ show(k); dlg.showModal(); }); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.tile-open'); if(!b) return;
+    var t = b.closest('.tile'), g = t.closest('.gallery');
+    tiles = [].slice.call(g.querySelectorAll('.tile')); show(tiles.indexOf(t)); dlg.showModal();
+  });
   dlg.addEventListener('click', function(e){
     if(e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
     if(e.target.dataset.step) show(i + +e.target.dataset.step);
@@ -534,13 +639,12 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     if(e.key === 'ArrowRight') show(i + 1);
     if(e.key === 'ArrowLeft') show(i - 1);
   });
-  /* A swipe left or right on a phone does the same as the arrows. */
   var x0 = null;
   dlg.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
   dlg.addEventListener('touchend', function(e){
     if(x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if(Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    if(Math.abs(dx) > 50 && tiles.length > 1) show(i + (dx < 0 ? 1 : -1));
   }, {passive:true});
 })();
 
