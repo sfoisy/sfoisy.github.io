@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head>
+<meta charset="utf-8">
+<base href="https://www.sylfoisy.com/" data-ed-base data-editor>
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit · Syl Foisy</title>
+<meta name="description" content="Syl Foisy, PhD Candidate in Atmospheric Science at NASA GISS / Columbia University.">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" type="image/png" href="iceland.png">
+<link rel="apple-touch-icon" href="iceland.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sylfoisy.com/">
+<meta property="og:title" content="Syl Foisy">
+<meta property="og:description" content="Syl Foisy, PhD candidate in atmospheric science at NASA GISS and Columbia University.">
+<meta property="og:image" content="https://www.sylfoisy.com/new_photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+<style>
+/* ===== Colours: two schemes that alternate down the page (light, dark, light, ...).
+   Change a scheme here and every section that uses it follows. ===== */
+:root{
+  --light-bg:#d9d9d9;   --light-ink:#000000;  --light-h:#000000;  --light-muted:#3a3a3a;
+  --dark-bg:#373b3e;    --dark-ink:#ebebeb;   --dark-h:#e3e3e3;   --dark-muted:#b8bcbf;
+  --hero-bg:var(--light-bg);
+  --ink:var(--light-ink);
+  --muted:var(--light-muted);
+  --link:currentColor;
+  --rule:rgba(0,0,0,.18);
+  --accent:var(--light-h);
+  --display:'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap:72rem;
+  --pad:clamp(1.5rem, 5.5vw, 3.5rem);
+  --gutter:clamp(1rem, 7vw, 7rem);  /* white margin on either side of the page */
+  --frame:84rem;
+  --inset:clamp(1.5rem,6vw,5.5rem);  /* text inset inside each band */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 var(--gutter);background:#fff;color:var(--ink);font:400 1.0625rem/1.65 var(--font);font-optical-sizing:none;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.18em}
+p{margin:0 0 1.1rem}
+.tone-light{--sec-bg:var(--light-bg);--sec-ink:var(--light-ink);--sec-h:var(--light-h);--sec-muted:var(--light-muted);--sec-rule:rgba(0,0,0,.18)}
+.tone-dark{--sec-bg:var(--dark-bg);--sec-ink:var(--dark-ink);--sec-h:var(--dark-h);--sec-muted:var(--dark-muted);--sec-rule:rgba(255,255,255,.2)}
+main > section{background:var(--sec-bg);color:var(--sec-ink);--ink:var(--sec-ink);--muted:var(--sec-muted);--rule:var(--sec-rule);--accent:var(--sec-h)}
+main > section h2{color:var(--sec-h)}
+main > section a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+main > section a:hover{text-decoration-color:currentColor}
+main > section a.card,main > section .ov-link{text-decoration:none}
+.wrap{padding:0 var(--inset)}
+
+/* Big section titles, as in the mock-up */
+h2{margin:0 0 2.25rem;font:800 clamp(2.6rem,6vw,4.25rem)/1 var(--display);letter-spacing:-.035em}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.hero,main > section{max-width:var(--frame);margin-left:auto;margin-right:auto}
+section > .wrap > :last-child{margin-bottom:0}
+
+/* ---------- 1. Header ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"text photo" "strip photo";min-height:min(100vh,46rem);background:var(--hero-bg)}
+.hero-text{grid-area:text}
+.hero-photo{grid-area:photo}
+.hero-text{position:relative;display:flex;flex-direction:column;padding:clamp(2.25rem,6vw,4.5rem) var(--pad) 0 var(--inset)}
+.hero h1{margin:0;font:800 clamp(4rem,11vw,8.5rem)/.9 var(--display);letter-spacing:-.035em;color:#000}
+.hero h1 span{display:block}
+.tagline{margin:1.5rem 0 0;font-size:clamp(.9rem,1.4vw,1.05rem);line-height:1.5;text-transform:uppercase;color:#000}
+/* the button sits centred in the space between the tagline and the photo strip */
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:auto 0;padding:clamp(1.75rem,4vw,2.75rem) 0}
+/* the photo strip runs edge to edge along the bottom of the grey panel */
+.hero-strip{grid-area:strip;display:block;width:100%;aspect-ratio:4/1;object-fit:cover;background:#c9c9c9}
+/* Menu: three lines in the top-right corner of the portrait */
+.menu{position:absolute;top:clamp(.85rem,2vw,1.25rem);right:clamp(.85rem,2vw,1.25rem);z-index:5}
+.menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 12px;border:0;border-radius:50%;background:rgba(255,255,255,.88);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.menu-btn span{display:block;height:2px;background:#000;border-radius:1px;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-list{position:absolute;top:calc(100% + .5rem);right:0;min-width:11rem;margin:0;padding:.4rem 0;list-style:none;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.menu-list a{display:block;padding:.6rem 1.2rem;color:#000;text-decoration:none;font-size:1rem}
+.menu-list a:hover{background:#ececec;text-decoration:none}
+.btn{display:inline-block;padding:.95rem 3.2rem;background:#555;color:#fff;font-size:.9rem;text-transform:uppercase;transition:background .2s}
+.btn:hover{background:#2e2e2e;color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:#333;box-shadow:inset 0 0 0 1.5px #555}
+.btn.ghost:hover{background:#555;color:#fff}
+.hero-photo{position:relative;overflow:hidden;background:#cfcfcf}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.menu-lang{margin-top:.3rem;padding:.6rem 1.2rem .5rem;border-top:1px solid #e6e6e6}
+.lang-home{position:static;--lang-ink:#222;--lang-bg:transparent;--lang-line:rgba(0,0,0,.25)}
+.lang-home .lang-btn{font-family:var(--font);-webkit-backdrop-filter:none;backdrop-filter:none}
+.lang-home .lang-pop button{font-family:var(--font)}
+
+/* ---------- 2. About ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,7vw,6rem);align-items:start}
+.about-grid img{width:100%;aspect-ratio:1.05/1;object-fit:cover}
+.about-grid p{font-size:1.0625rem}
+
+/* ---------- 3. News ---------- */
+.news{list-style:none;margin:0;padding:0;max-width:52rem}
+.news li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+.news li:last-child{border-bottom:1px solid var(--rule)}
+.news time{color:inherit;white-space:nowrap}
+.news.collapsed li:nth-child(n+4){display:none}
+.more{margin:1.25rem 0 0}
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(10rem,19vw,16rem);gap:clamp(1.5rem,3.5vw,3rem);align-items:start}
+.news-pic{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.more-toggle{background:none;border:0;padding:0;font:inherit;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+/* ---------- 4. Science ---------- */
+.sci-intro{max-width:46rem;font-size:1.0625rem;line-height:1.65;margin-bottom:2rem}
+.pubs{list-style:none;margin:0;padding:0;max-width:52rem}
+.pubs li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+.pubs li:last-child{border-bottom:1px solid var(--rule)}
+.pubs .au{display:block}
+.pubs .me{font-weight:700}
+.pubs .ti{display:block;font-weight:500}
+.pubs .ve{display:block;color:var(--muted);font-style:italic}
+.pubs .ve a{font-style:normal}
+/* ---------- 5. Projects ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.card{display:block;color:var(--ink);line-height:1.4;align-self:start}
+.card:hover{text-decoration:none}
+.card .pic{overflow:hidden;aspect-ratio:4/5;background:rgba(127,127,127,.2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card .t{display:block;margin-top:.85rem;font:800 1.15rem/1.2 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.card .t::after{content:" \2192";font-family:var(--font);font-weight:400;opacity:0;transition:opacity .2s}
+.card:hover .t::after{opacity:1}
+.card .s{display:block;margin-top:.2rem;font-size:.95rem;color:var(--muted)}
+button.card{all:unset;display:block;cursor:pointer;color:var(--ink)}
+button.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.card[aria-expanded="true"] .pic{box-shadow:0 0 0 3px var(--accent)}
+.card[aria-expanded="true"] .t::after{content:" \2193";opacity:1}
+.proj-panel{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:clamp(2rem,4vw,3rem);border-top:2px solid var(--accent);scroll-margin-top:1.5rem;animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .proj-panel{animation:none} }
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.panel-head h3{margin:0;font:800 clamp(1.9rem,4.5vw,2.9rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.panel-x{background:none;border:0;padding:.25rem 0;font:inherit;font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.proj-panel .intro{max-width:44rem;margin:1rem 0 2rem;font-size:1.125rem}
+h3.sub{margin:2.75rem 0 1.1rem;font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.cards3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:48rem}
+.proj-panel video{width:100%;max-width:52rem}
+@media (max-width:720px){ .cards3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* While the project pages are private, the cards are just pictures */
+#projects[data-public="no"] .cards:not(.cards3) .card{cursor:default}
+#projects[data-public="no"] .cards:not(.cards3) .card:hover img{transform:none}
+#projects[data-public="no"] .cards:not(.cards3) .card .t::after{content:none}
+
+/* Project page (opened in its own tab as ?p=...): only that project, everything top to bottom */
+html.pv .hero,html.pv main > section:not(#projects){display:none}
+html.pv #projects{min-height:100vh}
+html.pv #projects > .wrap > h2,html.pv #projects > .wrap > .cards{display:none}
+html.pv .proj-panel{margin-top:0;padding-top:0;border-top:0;animation:none}
+html.pv .panel-head{flex-direction:column-reverse;align-items:flex-start;gap:1.25rem}
+html.pv .panel-head h3{font-size:clamp(2.6rem,6vw,4.25rem)}
+html.pv .panel-x{font-size:.95rem;text-decoration:none}
+html.pv .gallery,html.pv .cards3{grid-template-columns:minmax(0,1fr);max-width:44rem;gap:2.25rem}
+html.pv .cards3{max-width:24rem}
+html.pv .tile{aspect-ratio:auto;overflow:visible;background:none}
+html.pv .tile img{height:auto;aspect-ratio:auto;object-fit:contain}
+html.pv .tile:hover img{transform:none}
+html.pv .tile .ov{position:static;display:flex;opacity:1;background:none;padding:.7rem 0 0;pointer-events:auto}
+html.pv .tile .ov-link{color:var(--ink)}
+html.pv .tile .t{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+
+/* ---------- 6. Photo grids (inside the project panels) ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem)}
+.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#f0f0f0}
+.tile-open{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.tile-open:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.03)}
+.tile .ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;
+  background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.1) 100%);
+  opacity:0;transition:opacity .2s;pointer-events:none}
+.tile:hover .ov,.tile:focus-within .ov{opacity:1}
+.ov-link{display:flex;flex-direction:column;gap:.25rem;color:#fff;text-decoration:none;pointer-events:auto;cursor:default}
+a.ov-link{cursor:pointer}
+a.ov-link:hover{text-decoration:none}
+a.ov-link .t::after{content:" \2197";opacity:.7}
+a.ov-link:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.tile .t{font-size:.95rem;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.tile .o{font-size:.8rem;font-weight:500;opacity:.85}
+.tile .w{font-size:.8rem;opacity:.75}
+@media (hover:none){ .tile .ov{display:none} }
+
+/* ---------- 7. Let's chat ---------- */
+#contact{padding-bottom:0}
+.chat-grid{display:flex;flex-wrap:wrap;gap:1.25rem clamp(2rem,5vw,4rem)}
+.chat-grid .k{display:block;font-weight:700}
+#contact h2{margin-bottom:0}
+.chat-toggle{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em}
+.chat-toggle:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.chat-toggle .chev{display:inline-block;font-weight:400;font-size:.8em;transition:transform .3s}
+.chat-toggle[aria-expanded="true"] .chev{transform:rotate(45deg)}
+#chatBody{padding-top:2.25rem;animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+#contact .note{margin:0 0 2rem;font-size:1.125rem}
+.cform{display:grid;gap:1rem;max-width:40rem;margin-bottom:3rem}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cform label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem}
+.cform input,.cform textarea{width:100%;font:inherit;font-weight:400;color:#000;background:#f4f4f4;border:1px solid transparent;border-radius:0;padding:.75rem .9rem}
+.cform textarea{resize:vertical;min-height:8rem}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--dark-h);outline-offset:1px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform .send{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn.light{border:0;cursor:pointer;font-family:inherit;background:#ebebeb;color:#000}
+.btn.light:hover{background:#fff;color:#000}
+.btn.light:disabled{opacity:.6;cursor:default}
+.cform-status{font-size:.95rem}
+@media (max-width:560px){ .cform .row2{grid-template-columns:1fr} }
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:clamp(3.5rem,7vw,5.5rem);padding:1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
+
+/* ---------- Scrolling: a gentle fade-up, once per block ---------- */
+.rv-on .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv.in{opacity:1;transform:none}
+.rv-on .rv.d1{transition-delay:.1s}
+.rv-on .rv.d2{transition-delay:.2s}
+.rv-on .rv.d3{transition-delay:.3s}
+/* The header settles in on load */
+@media (prefers-reduced-motion: no-preference){
+  .hero h1 span,.tagline,.hero-btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span:nth-child(2){animation-delay:.08s}
+  .tagline{animation-delay:.18s}
+  .hero-btns{animation-delay:.28s}
+  .hero-photo img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width:860px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"text" "photo" "strip";min-height:0}
+  .hero-text{padding:calc(2.25rem + env(safe-area-inset-top)) var(--inset) 0}
+  .hero-photo{aspect-ratio:4/5}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .news-grid{grid-template-columns:minmax(0,1fr)}
+  .news-pic{max-width:20rem}
+  .news li{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .news time{font-size:.875rem}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .chat-grid > div{flex:0 0 calc(50% - 1rem)}
+  .btn{padding:.9rem 1.8rem}
+}
+
+/* ---------- Photo and animation viewers (unchanged from before) ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,60rem);color:#fff}
+dialog::backdrop{background:rgba(10,10,10,.985)}
+dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radius:4px}
+/* Every media photo shows in the same square frame, cropped to fill it, at every size. */
+#lb img{width:min(68vh,92vw);width:min(68svh,92vw);height:auto;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.lb-cap{margin:.9rem auto 0;max-width:40rem;text-align:center;line-height:1.45}
+.lb-cap .o{display:block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.lb-cap .t{display:block;margin-top:.2rem;font-size:1rem;font-weight:500}
+.lb-cap .w{display:block;margin-top:.15rem;font-size:.8rem;opacity:.7}
+.lb-go{text-align:center}
+.lb-go .go{display:inline-block;margin-top:.6rem;padding:.35rem .9rem;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:#fff;font-size:.8rem;text-decoration:none}
+.lb-go .go:hover{background:#fff;color:#111;text-decoration:none}
+/* The animation: an expand button in its corner, and a large view */
+.vid-fig{position:relative}
+.vid-lb .lb-cap{font-size:.9rem;opacity:.9}
+.vid-lb .lb-cap a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.18em}
+.vid-expand{display:inline-block;margin-top:.35rem;padding:0;background:none;border:0;font:inherit;font-size:.8125rem;color:var(--link);cursor:pointer}
+.vid-expand:hover{text-decoration:underline;text-underline-offset:.18em}
+.vid-expand:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.vid-fig video{cursor:zoom-in}
+.vid-lb{max-width:min(94vw,90rem)}
+.vid-lb video{display:block;width:min(94vw,90rem,calc(78vh * 16 / 9));width:min(94vw,90rem,calc(78svh * 16 / 9));aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:4px;margin:0 auto}
+
+/* Arrows on either side of the screen, close in the corner */
+.lb-arrow,.lb-x{position:fixed;z-index:2;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;
+  font:300 2rem/1 var(--font);transition:background .2s}
+.lb-arrow{top:50%;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;padding-bottom:.2rem}
+.lb-arrow.prev{left:max(1rem, env(safe-area-inset-left))}
+.lb-arrow.next{right:max(1rem, env(safe-area-inset-right))}
+.lb-x{top:max(1rem, env(safe-area-inset-top));right:max(1rem, env(safe-area-inset-right));width:2.5rem;height:2.5rem;border-radius:50%;font-size:1.6rem}
+.lb-arrow:hover,.lb-x:hover{background:rgba(255,255,255,.2)}
+.lb-arrow:focus-visible,.lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Desktop: arrows at the screen's edges, the count small under the caption */
+.lb-controls{display:contents}
+.lb-count{display:block;margin-top:.6rem;text-align:center;font-size:.75rem;letter-spacing:.06em;opacity:.55}
+/* Phones: the viewer fills the screen with a fixed layout -- arrows and count across the top,
+   the picture in a box that never changes size or position, the caption under it. Switching
+   photos changes only what is inside the box and the words below. */
+@media(max-width:700px){
+  #lb{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;
+      padding:calc(env(safe-area-inset-top) + 3.75rem) 1rem calc(env(safe-area-inset-bottom) + 1rem);overflow:hidden;background:#0a0a0a}
+  #lb[open]{display:flex;flex-direction:column;align-items:center}
+  /* Title, outlet and place first, in a fixed-height block so the photo below never moves */
+  #lb .lb-cap{order:1;flex:0 0 auto;align-self:stretch;height:7.5rem;margin:0 0 .9rem;
+    display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  #lb .lb-cap .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+  /* Then the photo */
+  #lb img{order:2;flex:0 0 auto;width:min(100%,calc(100vh - 22rem));width:min(100%,calc(100svh - 22rem));height:auto;aspect-ratio:1/1;max-height:none;object-fit:cover;margin:0}
+  /* Then the link, then the arrows */
+  #lb .lb-go{order:3;flex:0 0 auto;height:2.25rem;margin-top:.9rem;display:flex;align-items:center;justify-content:center}
+  #lb .lb-go .go{margin:0}
+  .lb-controls{order:4;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex:0 0 auto;height:2.75rem;margin:.75rem 0 0}
+  .lb-controls .lb-arrow{position:static;transform:none;width:2.75rem;height:2.75rem;font-size:1.6rem;background:none;border-color:rgba(255,255,255,.4)}
+  .lb-count{margin:0;min-width:3.5rem;font-size:.8125rem;opacity:.7}
+  #lb .lb-x{top:calc(env(safe-area-inset-top) + .875rem);right:1rem}
+}
+}
+@media(max-width:360px){ .lb-controls{gap:1rem} }
+}
+
+
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <h1><span>Syl</span><span>Foisy</span></h1>
+    <p class="tagline">NASA &amp; Columbia University<br>Climate Science PhD Candidate</p>
+    <div class="hero-btns">
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+  <!-- The banner photo: along the bottom of the grey panel on wide screens, under the portrait on phones -->
+  <img class="hero-strip" src="bottombanner.jpg" alt="Four sunsets over mountains, hills and a lake" decoding="async">
+  <div class="hero-photo">
+    <nav class="menu" aria-label="Page menu">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menuList" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="menu-list" id="menuList" hidden>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#science">Science</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li class="menu-lang"><div class="lang-home" data-lang-home=""></div></li>
+      </ul>
+    </nav>
+    <img src="new_photo.jpg" alt="Syl Foisy on a cliff above the Hudson River in autumn" width="1200" height="1600" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+
+  <section id="about" class="tone-dark">
+    <div class="wrap">
+      <h2 class="rv">About</h2>
+      <div class="about-grid">
+        <img class="rv" src="shovel.png" alt="Syl throwing a shovelful of snow" loading="lazy" decoding="async">
+        <div class="rv d1">
+          <p>Syl Foisy is an aspiring scientist and artist interested in the intersection of weather, climate, and creativity.</p>
+          <p>He has accrued over two billion views on TikTok, created snow-sculptures over 23 feet tall, and most recently completed a 270 mile walk from NYC to DC in&nbsp;support of science funding.</p>
+          <p>Graduating from Williams College in 2024, he is currently in his 3<sup>rd</sup> year of a joint climate science PhD with NASA GISS &amp; Columbia University.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="tone-light">
+    <div class="wrap">
+      <div class="news-grid">
+      <div class="rv d1">
+      <h2>News</h2>
+      <!-- ALL the news lives here. Add new entries at the TOP. The first three show; the rest
+           open in place with "See all news" (the button only appears once there are more than three). -->
+    <ul class="news collapsed" id="newsList">
+      <li><time datetime="2026-12-11">December 11, 2026</time><span>I gave an invited talk at AGU in San Francisco, CA!</span></li>
+      <li><time datetime="2026-10-14">October 14, 2026</time><span>I gave a talk at AeroCom in Fukuoka, Japan!</span></li>
+      <li><time datetime="2026-10-07">October 7, 2026</time><span>My first pre-print was posted! <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-09-24">September 24, 2026</time><span>I gave an invited talk for Secret Science Club! <a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-06-03">June 3, 2026</time><span>I finished walking 250 miles from NYC to DC! <a href="walk.html">Check it out here</a>. :)</span></li>
+      <li><time datetime="2026-06-01">June 1, 2026</time><span>I was interviewed about my experiences on Scratch! <a href="https://mitchresnick.substack.com/p/guest-gwyn-chilcoat-and-sylvain-foisy" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-05-31">May 31, 2026</time><span>I hosted a Reddit AMA about climate and weather science! <a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-03-30">March 30, 2026</time><span>I gave an invited talk at NASA Goddard in Greenbelt, Maryland!</span></li>
+      <li><time datetime="2025-12-17">December 17, 2025</time><span>I gave a talk at the American Geophysical Union in New Orleans, LA!</span></li>
+      <li><time datetime="2025-10-15">October 15, 2025</time><span>I gave a talk at AeroCom at L'Université Paris-Saclay, France!</span></li>
+    </ul>
+      <p class="more"><button type="button" class="more-toggle" id="newsMore" aria-controls="newsList" aria-expanded="false" hidden="">See all news</button></p>
+      </div>
+      <img class="news-pic rv d2" src="snowww.jpg" alt="Syl grinning in a snowstorm, glasses and hat covered in snow" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section id="science" class="tone-dark">
+    <div class="wrap">
+      <h2 class="rv">Science</h2>
+      <div class="about-grid">
+        <img class="rv" src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club at the Hudson River Park Wetlab" loading="lazy" decoding="async">
+        <div class="rv d1">
+      <p class="sci-intro">Syl studies tiny airborne particles -- aerosols -- and their impact on clouds by combining NASA satellite mission data with climate model simulations. He is advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
+      <!-- Papers, newest first. Copy an <li> to add one; put your own name in <span class="me">. -->
+      <ul class="pubs">
+        <li>
+          <span class="au"><span class="me">S. Foisy</span>, S. Bauer, K. Tsigaridis, O. Hasekamp &amp; G. Fu,</span>
+          <span class="ti">Mutual constraints on global aerosol composition from novel PACE data and ModelE</span>
+          <span class="ve">ACP (in review) <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">[preprint]</a></span>
+        </li>
+      </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT PAGES SWITCH: data-public="no" keeps the project pages closed to visitors (the cards
+       show but don't open). Change it to data-public="yes" to publish them. -->
+  <section id="projects" class="tone-light" data-public="no">
+    <div class="wrap">
+      <h2 class="rv">Projects</h2>
+      <!-- One card per project. Each card opens that project on its own page in a new tab
+           (sylfoisy.com/?p=science and so on); the project content lives in the panels below. -->
+      <div class="cards">
+        <a class="card rv" href="?p=science" target="_blank" rel="noopener"><div class="pic"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:12% 50%" loading="lazy" decoding="async"></div><span class="t">Science</span></a>
+        <a class="card rv d1" href="?p=sculpting" target="_blank" rel="noopener"><div class="pic"><img src="snow4.png" alt="A 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><span class="t">Sculpting</span></a>
+        <a class="card rv d2" href="?p=misc" target="_blank" rel="noopener"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
+        <a class="card rv d3" href="?p=music" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="A TikTok video: guess the song" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
+      </div>
+      <div class="proj-panel" id="p-science" hidden="">
+        <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <p class="intro">I love talking about aerosols and clouds, whether to a conference room of atmospheric scientists or a crowd at a pier on the Hudson.</p>
+    <div class="gallery">
+      <div class="tile" data-src="agu26.jpg" data-outlet="AGU Annual Meeting" data-title="Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE" data-where="San Francisco, CA · 2026" data-href="">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl giving an invited talk at AGU"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:0% 50%" loading="lazy" decoding="async"></button>
+        <div class="ov"><div class="ov-link"><span class="o">AGU Annual Meeting</span><span class="t">Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE</span><span class="w">San Francisco, CA · 2026</span></div></div>
+      </div>
+      <div class="tile" data-src="ssc_talk.jpg" data-outlet="Hudson River Park Wetlab" data-cta="Open the event page" data-title="Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow" data-where="Manhattan, NY · 2026" data-href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl giving a talk at Secret Science Club"><img src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener"><span class="o">Hudson River Park Wetlab</span><span class="t">Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow</span><span class="w">Manhattan, NY · 2026</span></a></div>
+      </div>
+      <div class="tile" data-src="insidenews.png" data-outlet="Inside Climate News" data-title="A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather" data-where="Washington, DC · 2026" data-href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/">
+        <button type="button" class="tile-open" aria-label="Open photo: Syl with two others in Washington, DC"><img src="insidenews.png" alt="Syl with two others in Washington, DC" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/" target="_blank" rel="noopener"><span class="o">Inside Climate News</span><span class="t">A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather</span><span class="w">Washington, DC · 2026</span></a></div>
+      </div>
+    </div>
+    <h3 class="sub">Talks</h3>
+    <ul class="pubs">
+      <li><span class="ti">Invited talk, American Geophysical Union Annual Meeting</span><span class="ve">San Francisco, CA · December 2026</span></li>
+      <li><span class="ti">AeroCom Workshop</span><span class="ve">Fukuoka, Japan · October 2026</span></li>
+      <li><span class="ti"><a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Invited talk, Secret Science Club at the Hudson River Park Wetlab</a></span><span class="ve">Manhattan, NY · September 2026</span></li>
+      <li><span class="ti">Invited talk, NASA Goddard Space Flight Center</span><span class="ve">Greenbelt, MD · March 2026</span></li>
+      <li><span class="ti">American Geophysical Union Annual Meeting</span><span class="ve">New Orleans, LA · December 2025</span></li>
+      <li><span class="ti">AeroCom Workshop, Université Paris-Saclay</span><span class="ve">France · October 2025</span></li>
+    </ul>
+      </div>
+      <div class="proj-panel" id="p-sculpting" hidden="">
+        <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <p class="intro">Every big snowfall is an excuse to build something enormous. My sculptures have reached 24 feet tall, and a few of them made the news.</p>
+    <h3 class="sub">Snow</h3>
+    <div class="gallery">
+      <div class="tile" data-src="snow2.png" data-outlet="Columbia Spectator" data-title="Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm" data-where="Manhattan, NY · 2026" data-href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/">
+        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Manhattan, NY"><img src="snow2.png" alt="Giant snowman in Manhattan, NY" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener"><span class="o">Columbia Spectator</span><span class="t">Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm</span><span class="w">Manhattan, NY · 2026</span></a></div>
+      </div>
+      <div class="tile" data-src="snow4.png" data-outlet="NewYorkUpstate.com" data-title="See the massive 24-foot snowman stopping traffic in Upstate NY" data-where="Potsdam, NY · 2025" data-href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html">
+        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="snow4.png" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html" target="_blank" rel="noopener"><span class="o">NewYorkUpstate.com</span><span class="t">See the massive 24-foot snowman stopping traffic in Upstate NY</span><span class="w">Potsdam, NY · 2025</span></a></div>
+      </div>
+      <div class="tile" data-src="snow5.png" data-outlet="The Williams Record" data-title="Syl Foisy ’24 defrosts ice sculpture tradition for this year’s Winter Carnival festivities" data-where="Williamstown, MA · 2024" data-href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/">
+        <button type="button" class="tile-open" aria-label="Open photo: Commissioned ice throne in Williamstown, MA"><img src="snow5.png" alt="Commissioned ice throne in Williamstown, MA" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/" target="_blank" rel="noopener"><span class="o">The Williams Record</span><span class="t">Syl Foisy ’24 defrosts ice sculpture tradition for this year’s Winter Carnival festivities</span><span class="w">Williamstown, MA · 2024</span></a></div>
+      </div>
+      <div class="tile" data-src="snow7.png" data-outlet="NEWS10" data-title="The Upside: Williams College student creates 15 foot snowman" data-where="Williamstown, MA · 2022" data-href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/">
+        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Williamstown, MA"><img src="snow7.png" alt="Giant snowman in Williamstown, MA" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener"><span class="o">NEWS10</span><span class="t">The Upside: Williams College student creates 15 foot snowman</span><span class="w">Williamstown, MA · 2022</span></a></div>
+      </div>
+      <div class="tile" data-src="potsdam_snow.jpg" data-outlet="North Country Public Radio" data-title="Got big snow? Build a snowman!" data-where="Potsdam, NY · 2021" data-href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman">
+        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="potsdam_snow.jpg" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener"><span class="o">North Country Public Radio</span><span class="t">Got big snow? Build a snowman!</span><span class="w">Potsdam, NY · 2021</span></a></div>
+      </div>
+      <div class="tile" data-src="snow6.png" data-outlet="" data-title="Snow sculpture at night" data-where="" data-href="">
+        <button type="button" class="tile-open" aria-label="Open photo: Lit-up snow sculpture at night"><img src="snow6.png" alt="Lit-up snow sculpture at night" loading="lazy" decoding="async"></button>
+        <div class="ov"><div class="ov-link"><span class="t">Snow sculpture at night</span><span class="w"></span></div></div>
+      </div>
+    </div>
+    <h3 class="sub">Everything else</h3>
+    <div class="gallery">
+      <div class="tile" data-src="origami.png" data-outlet="The Williams Record" data-title="1,000 paper cranes and a welding project: one entry’s First Days activity" data-where="Williamstown, MA · 2020" data-href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/">
+        <button type="button" class="tile-open" aria-label="Open photo: 1,000 paper cranes in Williamstown, MA"><img src="origami.png" alt="1,000 paper cranes in Williamstown, MA" loading="lazy" decoding="async"></button>
+        <div class="ov"><a class="ov-link" href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener"><span class="o">The Williams Record</span><span class="t">1,000 paper cranes and a welding project: one entry’s First Days activity</span><span class="w">Williamstown, MA · 2020</span></a></div>
+      </div>
+    </div>
+      </div>
+      <div class="proj-panel" id="p-misc" hidden="">
+        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <p class="intro">Long walks, paper airplanes and the internet.</p>
+    <h3 class="sub">Long-distance walking</h3>
+    <p style="max-width:44rem">In 2026 I walked from New York City to Washington, DC in support of science funding. <a href="walk.html">Read about the walk</a>.</p>
+    <div class="cards cards3">
+        <a class="card" href="walk.html"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking at a press conference outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">NYC to DC on foot</span><span class="s">The walk, day by day</span></a>
+    </div>
+    <h3 class="sub">Creative outreach</h3>
+    <p style="max-width:44rem">My TikTok videos, mostly paper airplanes and paper crafts, have 2.4 billion views.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener"><div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make the best airplane</span><span class="s">85.3M views on TikTok</span></a>
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener"><div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make a flying paper butterfly</span><span class="s">77.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Find me</h3>
+    <ul class="pubs">
+      <li><span class="ti"><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></span><span class="ve">@syl_foisy · 2.4 billion views</span></li>
+      <li><span class="ti"><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></span><span class="ve">@syl-foisy.bsky.social</span></li>
+      <li><span class="ti"><a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Reddit AMA</a></span><span class="ve">I hosted an AMA about climate and weather science, May 2026</span></li>
+    </ul>
+      </div>
+      <div class="proj-panel" id="p-music" hidden="">
+        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <p class="intro">I play violin, and I film and edit music videos with Gretchen Koehler in the St. Lawrence River Valley.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Koehler•Foisy films</h3>
+    <ul class="pubs">
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/2470669033241387/" target="_blank" rel="noopener">Viva La Vida · Coldplay</a></span><span class="ve">The Munter Trail, Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/317870526092954/" target="_blank" rel="noopener">Good to Be Alive · Andy Grammer</a></span><span class="ve">Featuring the murals of Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">All of our films</a></span><span class="ve">On the Koehler•Foisy Films page</span></li>
+    </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="tone-dark">
+    <div class="wrap">
+      <h2 class="rv"><button type="button" class="chat-toggle" aria-expanded="false" aria-controls="chatBody">Let's chat! <span class="chev" aria-hidden="true">+</span></button></h2>
+      <div id="chatBody" hidden>
+      <p class="note">Reach out about anything. I usually reply within a day or two. :)</p>
+      <!-- Contact form: messages are delivered to Syl's email by FormSubmit (formsubmit.co).
+           The very first message sends a one-time activation email to that address. -->
+      <form class="cform" id="cform" action="https://formsubmit.co/sylfoisy@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from sylfoisy.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row2">
+          <label>Name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <div class="send"><button type="submit" class="btn light">Send</button><span class="cform-status" id="cformStatus" role="status"></span></div>
+      </form>
+      <div class="chat-grid">
+        <div><span class="k">Research</span><a href="https://scholar.google.com/citations?user=y4Nk1cAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+        <div><span class="k">Work</span><a href="https://www.linkedin.com/in/syl-foisy-955b1b311/" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div><span class="k">Videos</span><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></div>
+        <div><span class="k">Social</span><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></div>
+        <div><span class="k">CV</span><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">Download</a></div>
+      </div>
+      </div>
+      <footer>
+        <span>Syl Foisy</span>
+        <span>Last updated December 2026</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="vidLb" class="vid-lb" aria-label="Aerosol animation">
+  <video id="vidBig" muted="" loop="" playsinline="" preload="none"></video>
+  <div class="lb-cap" id="vidCap"></div>
+  <button type="button" class="lb-x" data-close="" aria-label="Close">×</button>
+</dialog>
+
+<dialog id="lb" aria-label="Photo">
+  <img id="lbImg" src="" alt="">
+  <div id="lbCap" class="lb-cap"></div>
+  <div id="lbGo" class="lb-go"></div>
+  <div class="lb-controls">
+    <button type="button" class="lb-arrow prev" data-step="-1" aria-label="Previous">‹</button>
+    <span class="lb-count" id="lbCount" aria-live="polite"></span>
+    <button type="button" class="lb-arrow next" data-step="1" aria-label="Next">›</button>
+  </div>
+  <button type="button" class="lb-x" data-close="" aria-label="Close">×</button>
+</dialog>
+
+<script>
+/* Gentle reveal: sections fade up once as they scroll into view. Nothing moves for
+   visitors who ask for reduced motion, or in browsers without IntersectionObserver. */
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.documentElement.classList.add('rv-on');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* News: the first three show; "See all news" opens the rest in place */
+(function(){
+  var list = document.getElementById('newsList'), btn = document.getElementById('newsMore');
+  if(!list || !btn) return;
+  if(list.children.length <= 3){ btn.parentNode.hidden = true; return; }
+  btn.hidden = false;
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#newsMore'); if(!b) return;
+    var l = document.getElementById('newsList'), open = l.classList.toggle('collapsed') === false;
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show less' : 'See all news';
+  });
+})();
+
+/* Project pages: a card opens sylfoisy.com/?p=<project> in a new tab, which shows only that
+   project, top to bottom. window.sfProject(key) switches the view in place (the editor uses it). */
+(function(){
+  window.sfProject = function(key){
+    var p = key && document.getElementById('p-' + key);
+    document.querySelectorAll('.proj-panel').forEach(function(x){ x.hidden = x !== p; });
+    document.documentElement.classList.toggle('pv', !!p);
+    if(p){ var h = p.querySelector('h3'); document.title = (h ? h.textContent + ' · ' : '') + 'Syl Foisy'; window.scrollTo(0, 0); }
+    else document.title = 'Syl Foisy';
+  };
+  function isPublic(){ var s = document.getElementById('projects'); return !s || s.getAttribute('data-public') !== 'no'; }
+  /* private: clicking a card does nothing, and ?p=... links show the home page */
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('#projects > .wrap > .cards > .card');
+    if(c && !isPublic()) e.preventDefault();
+  }, true);
+  var q = (location.search.match(/[?&]p=([a-z-]+)/) || [])[1];
+  if(q && isPublic()) window.sfProject(q);
+})();
+
+/* Let's chat: the form and links open when the title is clicked, or when any Contact link is used */
+(function(){
+  function set(open){
+    var b = document.querySelector('.chat-toggle'), body = document.getElementById('chatBody'); if(!b || !body) return;
+    b.setAttribute('aria-expanded', open); body.hidden = !open;
+  }
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var t = e.target.closest('.chat-toggle');
+    if(t){ set(t.getAttribute('aria-expanded') !== 'true'); return; }
+    if(e.target.closest('a[href="#contact"]')) set(true);
+  });
+  if(location.hash === '#contact') set(true);
+})();
+
+/* Aerosol animation plays only while on screen; reduced-motion users get controls */
+(function(){
+  var v = document.querySelector('video.fig-media'); if(!v) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still || !('IntersectionObserver' in window)){ v.controls = true; return; }
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){ v.controls = true; }); }
+      else v.pause();
+    });
+  }, {threshold:.25}).observe(v);
+})();
+
+/* The animation, larger: the expand button (or a click on the video) opens it in a big
+   view over the page; it picks up where the small one was. Esc, the X or a click outside closes. */
+(function(){
+  var small = document.querySelector('video.fig-media');
+  var dlg = document.getElementById('vidLb'), big = document.getElementById('vidBig'), cap = document.getElementById('vidCap');
+  if(!small || !dlg || !dlg.showModal) return;
+  function open(){
+    if(!big.src) big.src = small.currentSrc || small.getAttribute('src');
+    var fc = small.parentNode.querySelector('figcaption'); if(fc) cap.innerHTML = fc.innerHTML;
+    try{ big.currentTime = small.currentTime || 0; }catch(e){}
+    dlg.showModal();
+    var p = big.play(); if(p && p.catch) p.catch(function(){ big.controls = true; });
+  }
+  /* A click anywhere on the video opens it -- except on the play bar, when the browser is
+     showing one (reduced-motion visitors, or a browser that would not autoplay). */
+  small.addEventListener('click', function(e){
+    if(small.controls){ var r = small.getBoundingClientRect(); if(e.clientY > r.bottom - 48) return; e.preventDefault(); }
+    open();
+  });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg || e.target.hasAttribute('data-close')) dlg.close(); });
+  dlg.addEventListener('close', function(){
+    try{ small.currentTime = big.currentTime; }catch(e){}
+    big.pause();
+  });
+})();
+
+/* Photo viewer: a photo opens large; the arrows step through the other photos of the same
+   project. The words on a photo (shown on hover) go straight to the article. */
+(function(){
+  var dlg = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), tiles = [], i = 0;
+  if(!dlg || !dlg.showModal) return;
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+  function show(n){
+    i = (n + tiles.length) % tiles.length;
+    var d = tiles[i].dataset;
+    img.src = d.src; img.alt = tiles[i].querySelector('img').alt;
+    cap.innerHTML = '';
+    if(d.outlet) cap.appendChild(el('span', 'o', d.outlet));
+    cap.appendChild(el('span', 't', d.title));
+    if(d.where) cap.appendChild(el('span', 'w', d.where));
+    var cn = document.getElementById('lbCount'); if(cn) cn.textContent = tiles.length > 1 ? (i + 1) + ' / ' + tiles.length : '';
+    dlg.querySelectorAll('.lb-arrow').forEach(function(a){ a.hidden = tiles.length < 2; });
+    var go = document.getElementById('lbGo'); go.innerHTML = '';
+    if(d.href){
+      var a = el('a', 'go', (d.cta || (d.outlet ? 'Read the article' : 'Open the page')) + ' \u2197');
+      a.href = d.href; a.target = '_blank'; a.rel = 'noopener';
+      go.appendChild(a);
+    }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.tile-open'); if(!b) return;
+    var t = b.closest('.tile'), g = t.closest('.gallery');
+    tiles = [].slice.call(g.querySelectorAll('.tile')); show(tiles.indexOf(t)); dlg.showModal();
+  });
+  dlg.addEventListener('click', function(e){
+    if(e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
+    if(e.target.dataset.step) show(i + +e.target.dataset.step);
+  });
+  document.addEventListener('keydown', function(e){
+    if(!dlg.open) return;
+    if(e.key === 'ArrowRight') show(i + 1);
+    if(e.key === 'ArrowLeft') show(i - 1);
+  });
+  var x0 = null;
+  dlg.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  dlg.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(Math.abs(dx) > 50 && tiles.length > 1) show(i + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+})();
+
+/* Menu: the three-line button on the portrait opens a list of the page's sections */
+(function(){
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var btn = document.querySelector('.menu-btn'), list = document.getElementById('menuList'); if(!btn || !list) return;
+    if(e.target.closest('.menu-btn')){ var o = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', o); list.hidden = !o; return; }
+    if(!e.target.closest('.menu-list') || e.target.closest('.menu-list a')){ btn.setAttribute('aria-expanded', 'false'); list.hidden = true; }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var btn = document.querySelector('.menu-btn'), list = document.getElementById('menuList');
+    if(btn && list && !list.hidden){ list.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+})();
+
+/* Contact form: sends in the background and says so on the page */
+(function(){
+  document.addEventListener('submit', function(e){
+    var f = e.target; if(f.id !== 'cform' || !window.fetch || !window.FormData) return;
+    e.preventDefault();
+    var st = document.getElementById('cformStatus'), b = f.querySelector('button[type=submit]');
+    b.disabled = true; st.textContent = 'Sending…';
+    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(x){
+        if(x.ok && String(x.j.success) === 'true'){ f.reset(); st.textContent = 'Thanks! Your message is on its way.'; }
+        else throw new Error();
+      })
+      .catch(function(){ st.innerHTML = 'Something went wrong. Please email <a href="mailto:sylfoisy@gmail.com">sylfoisy@gmail.com</a> instead.'; })
+      .then(function(){ b.disabled = false; });
+  });
+})();
+
+/* Visit counter: no cookies, page + referring host only */
+(function(){
+  var COUNTER = 'https://comments.sylfoisy.workers.dev';
+  var PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+  function source(){
+    if(!document.referrer) return 'direct';
+    try{ var h = new URL(document.referrer).hostname.replace(/^www\./,''); return h === location.hostname.replace(/^www\./,'') ? 'direct' : h; }
+    catch(e){ return 'direct'; }
+  }
+  window.addEventListener('load', function(){
+    try{ fetch(COUNTER + '/view?page=' + encodeURIComponent(PAGE) + '&from=' + encodeURIComponent(source()), {mode:'no-cors', keepalive:true, cache:'no-store'}).catch(function(){}); }catch(e){}
+  });
+})();
+</script>
+<!--I18N-->
+
+
+
+
+
+
+
+
+
+
+
+
+<!--EDITOR-START-->
+<style data-editor>
+#ed{position:fixed;top:12px;right:12px;z-index:9999;width:300px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;color:#222;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:13px/1.4 system-ui,-apple-system,sans-serif;padding:14px}
+#ed h3{margin:0 0 8px;font-size:14px}
+#ed .row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#ed button{font:inherit;padding:6px 10px;border:1px solid #ccc;border-radius:7px;background:#f6f6f6;cursor:pointer}
+#ed button:hover{background:#eaeaea}
+#ed button.on{background:#1b3e8c;color:#fff;border-color:#1b3e8c}
+#ed button.big{width:100%;background:#1b3e8c;color:#fff;border-color:#1b3e8c;padding:9px}
+#ed label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0}
+#ed input[type=color]{width:38px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+#ed input[type=range]{width:130px}
+#ed details{border-top:1px solid #eee;padding-top:8px;margin-top:8px}
+#ed summary{cursor:pointer;font-weight:600}
+#ed .sel{margin:6px 0;padding:6px 8px;background:#f3f3f3;border-radius:6px;font-size:12px;color:#555}
+#ed .hint{font-size:12px;color:#777;margin:4px 0}
+#ed.min > :not(.top){display:none}
+#ed .top{display:flex;justify-content:space-between;align-items:center}
+.ed-picking *{cursor:crosshair !important}
+.ed-hover{outline:2px dashed #e0522f !important;outline-offset:2px}
+.ed-selected{outline:3px solid #e0522f !important;outline-offset:2px}
+[contenteditable=true]:focus{outline:none}
+.ed-editing [contenteditable=true] :is(p,li,h1,h2,span,figcaption):hover{background:rgba(255,230,120,.25)}
+</style>
+<div id="ed" data-editor>
+  <div class="top"><h3>Edit page</h3><button id="edMin" title="Hide/show panel">–</button></div>
+  <div class="row">
+    <button id="edText">✏️ Edit text</button>
+    <button id="edPick">👆 Select</button>
+  </div>
+  <div class="row" id="edPages"><span style="align-self:center;font-weight:600">Page:</span><button data-pv="">Home</button><button data-pv="science">Science</button><button data-pv="sculpting">Sculpting</button><button data-pv="misc">Misc</button><button data-pv="music">Music</button></div>
+  <label style="justify-content:flex-start;gap:.5rem"><input type="checkbox" id="edPublic"> Project pages are public</label>
+  <p class="hint">Edit text: click any words and type. Select: click a block, then use the buttons below. Use the Page buttons to edit a project page.</p>
+  <div class="sel" id="edSel">Nothing selected</div>
+  <div class="row">
+    <button data-act="del">Delete</button>
+    <button data-act="dup">Duplicate</button>
+    <button data-act="up">Move up</button>
+    <button data-act="down">Move down</button>
+    <button data-act="link">Change link</button>
+    <button data-act="img">Change image</button>
+    <button data-act="bg">Block colour</button>
+  </div>
+  <details open><summary>Format highlighted text</summary>
+    <p class="hint">Turn on Edit text, highlight some words, then:</p>
+    <label>Text colour <input type="color" id="edFore" value="#c0392b"></label>
+    <label>Highlight behind text <input type="color" id="edBack" value="#fff3a3"></label>
+    <div class="row"><button id="edBold"><b>B</b></button><button id="edItal"><i>I</i></button><button id="edUnder"><u>U</u></button><button id="edBig">A+</button><button id="edSmall">A−</button><button id="edClear">Clear formatting</button></div>
+  </details>
+  <details open><summary>Section colours</summary><div id="edColors"></div></details>
+  <details open><summary>Spacing &amp; size</summary>
+    <label>Side margin <input type="range" id="edGutter" min="0" max="12" step=".25"></label>
+    <label>Text inset <input type="range" id="edInset" min="1" max="10" step=".25"></label>
+    <label>Page width <input type="range" id="edFrame" min="50" max="120" step="1"></label>
+    <label>Text size <input type="range" id="edSize" min="14" max="22" step=".5"></label>
+  </details>
+  <details open><summary>Save</summary>
+    <div class="row"><button id="edUndo">↶ Undo</button><button id="edReset">Start over</button></div>
+    <button class="big" id="edSave">⬇ Download index.html</button>
+    <p class="hint">Your edits are also kept in this browser, so you can close the tab and come back. Upload the downloaded index.html to GitHub to publish.</p>
+  </details>
+</div>
+<script data-editor>
+(function(){
+  var root = document.documentElement, KEY = 'sylEditorDraft-v2';
+  var COLORS = [['--light-bg','Light sections: background'],['--light-ink','Light sections: text'],['--light-h','Light sections: titles'],
+    ['--dark-bg','Dark sections: background'],['--dark-ink','Dark sections: text'],['--dark-h','Dark sections: titles']];
+  /* Margins stay responsive: the slider sets the size on a big screen, phones get a smaller one */
+  var SIZES = {edGutter:['--gutter',function(x){ return 'clamp(' + Math.min(.75, x).toFixed(2) + 'rem, ' + (x*1.1).toFixed(2) + 'vw, ' + x + 'rem)'; }],
+               edInset:['--inset',function(x){ return 'clamp(' + Math.min(1.5, x).toFixed(2) + 'rem, ' + (x*1.1).toFixed(2) + 'vw, ' + x + 'rem)'; }],
+               edFrame:['--frame',function(x){ return x + 'rem'; }]};
+  var regions = function(){ return [document.querySelector('header.hero'), document.querySelector('main')]; };
+  var ed = document.getElementById('ed'), selBox = document.getElementById('edSel');
+  var original = null, undo = [], sel = null, mode = '';
+
+  /* Show everything at once while editing (no scroll animations) */
+  root.classList.remove('rv-on');
+
+  function hex(c){ c = c.trim(); if(/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if(/^#[0-9a-f]{3}$/i.test(c)) return '#' + c.slice(1).split('').map(function(x){return x+x}).join('');
+    var m = c.match(/\d+/g); if(!m) return '#000000';
+    return '#' + m.slice(0,3).map(function(n){ return (+n).toString(16).padStart(2,'0'); }).join(''); }
+  function getVar(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
+
+  /* ---- colour pickers ---- */
+  var box = document.getElementById('edColors');
+  COLORS.forEach(function(c){
+    var l = document.createElement('label'); l.textContent = c[1];
+    var i = document.createElement('input'); i.type = 'color'; i.dataset.v = c[0];
+    i.addEventListener('input', function(){ root.style.setProperty(c[0], i.value); save(); });
+    i.addEventListener('change', snap);
+    l.appendChild(i); box.appendChild(l);
+  });
+  function syncInputs(){
+    box.querySelectorAll('input').forEach(function(i){ i.value = hex(getVar(i.dataset.v)); });
+    Object.keys(SIZES).forEach(function(id){
+      var v = getVar(SIZES[id][0]), el = document.getElementById(id), n = parseFloat(v);
+      if(/clamp/.test(v)){ var m = v.match(/([\d.]+)rem\s*\)$/); n = m ? +m[1] : 4; }
+      el.value = n;
+    });
+    var fs = parseFloat(getComputedStyle(document.body).fontSize); document.getElementById('edSize').value = fs;
+  }
+  Object.keys(SIZES).forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ root.style.setProperty(SIZES[id][0], SIZES[id][1](+el.value)); save(); });
+    el.addEventListener('change', snap);
+  });
+  var sizeEl = document.getElementById('edSize');
+  sizeEl.addEventListener('input', function(){ root.style.setProperty('--ed-size', sizeEl.value + 'px'); document.body.style.fontSize = sizeEl.value + 'px'; save(); });
+  sizeEl.addEventListener('change', snap);
+
+  /* ---- state: snapshot / restore / autosave ---- */
+  function state(){ clearMarks(); return {hero: regions()[0].innerHTML, main: regions()[1].innerHTML, style: root.getAttribute('style') || '', body: document.body.getAttribute('style') || ''}; }
+  function apply(s){
+    regions()[0].innerHTML = s.hero; regions()[1].innerHTML = s.main;
+    if(s.style) root.setAttribute('style', s.style); else root.removeAttribute('style');
+    if(s.body) document.body.setAttribute('style', s.body); else document.body.removeAttribute('style');
+    select(null); setMode(mode, true); syncInputs();
+  }
+  function snap(){ undo.push(JSON.stringify(state())); if(undo.length > 80) undo.shift(); save(); }
+  var t; function save(){ clearTimeout(t); t = setTimeout(function(){ try{ var o = state(); o.base = SIG; localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} reselect(); }, 300); }
+  function reselect(){ if(sel) sel.classList.add('ed-selected'); }
+
+  /* ---- modes ---- */
+  function setMode(m, quiet){
+    mode = m;
+    document.getElementById('edText').classList.toggle('on', m === 'text');
+    document.getElementById('edPick').classList.toggle('on', m === 'pick');
+    regions().forEach(function(r){ if(m === 'text') r.setAttribute('contenteditable','true'); else r.removeAttribute('contenteditable'); });
+    document.body.classList.toggle('ed-picking', m === 'pick');
+    document.body.classList.toggle('ed-editing', m === 'text');
+  }
+  document.getElementById('edText').onclick = function(){ setMode(mode === 'text' ? '' : 'text'); };
+  document.getElementById('edPick').onclick = function(){ setMode(mode === 'pick' ? '' : 'pick'); };
+  document.getElementById('edMin').onclick = function(){ ed.classList.toggle('min'); this.textContent = ed.classList.contains('min') ? '+' : '–'; };
+
+  /* typing: snapshot after a pause */
+  var tt; document.addEventListener('input', function(e){ if(ed.contains(e.target)) return; clearTimeout(tt); tt = setTimeout(snap, 600); });
+
+  /* links and buttons don't fire while editing or selecting */
+  document.addEventListener('click', function(e){
+    if(ed.contains(e.target) || !mode) return;
+    var inPage = regions().some(function(r){ return r.contains(e.target); });
+    if(!inPage) return;
+    e.preventDefault(); e.stopPropagation();
+    if(mode === 'pick') select(pickTarget(e.target));
+  }, true);
+
+  /* ---- selecting blocks ---- */
+  var BLOCK = '.proj-panel > *,.gallery > .tile,.cards3 > *,.pubs li,section,.wrap > div,.about-grid > *,.sci-grid > *,.card,.tile,li,p,h1,h2,img,figure,.btn,.chat-grid > div,footer,.hero-photo,.hero-text';
+  function pickTarget(el){ return el.closest(BLOCK); }
+  var hov = null;
+  document.addEventListener('mouseover', function(e){
+    if(mode !== 'pick' || ed.contains(e.target)) return;
+    if(hov) hov.classList.remove('ed-hover');
+    hov = pickTarget(e.target); if(hov && hov !== sel) hov.classList.add('ed-hover');
+  });
+  function clearMarks(){ document.querySelectorAll('.ed-hover,.ed-selected').forEach(function(x){ x.classList.remove('ed-hover','ed-selected'); }); }
+  function select(el){
+    clearMarks(); sel = el;
+    if(!el){ selBox.textContent = 'Nothing selected'; return; }
+    el.classList.add('ed-selected');
+    var name = el.id ? '#' + el.id : (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').filter(function(c){return c.indexOf('ed-')&&c!=='rv'&&c!=='in';})[0] : '');
+    var txt = (el.innerText || el.alt || '').trim().replace(/\s+/g,' ').slice(0, 50);
+    selBox.textContent = '<' + el.tagName.toLowerCase() + (name && name !== '.undefined' ? name : '') + '> ' + txt;
+  }
+
+  ed.addEventListener('click', function(e){
+    var act = e.target.dataset && e.target.dataset.act; if(!act) return;
+    if(!sel){ alert('Click "Select", then click something on the page first.'); return; }
+    if(act === 'del'){ var nx = sel.nextElementSibling || sel.previousElementSibling; sel.remove(); select(null); snap(); }
+    if(act === 'dup'){ var c = sel.cloneNode(true); c.classList.remove('ed-selected'); sel.after(c); select(c); snap(); }
+    if(act === 'up' && sel.previousElementSibling){ sel.previousElementSibling.before(sel); snap(); }
+    if(act === 'down' && sel.nextElementSibling){ sel.nextElementSibling.after(sel); snap(); }
+    if(act === 'link'){
+      var a = sel.tagName === 'A' ? sel : sel.querySelector('a') || sel.closest('a');
+      if(!a){ alert('There is no link in what you selected.'); return; }
+      var u = prompt('Link address for "' + a.textContent.trim().slice(0,40) + '":', a.getAttribute('href') || ''); if(u === null) return;
+      a.setAttribute('href', u);
+      var tile = a.closest('.tile'); if(tile) tile.dataset.href = u;
+      snap();
+    }
+    if(act === 'img'){
+      var im = sel.tagName === 'IMG' ? sel : sel.querySelector('img');
+      if(!im){ alert('There is no picture in what you selected.'); return; }
+      var s = prompt('Picture file name (as uploaded to GitHub, e.g. photo.jpg) or full web address:', im.getAttribute('src')); if(s === null) return;
+      im.setAttribute('src', s);
+      var tl = im.closest('.tile'); if(tl) tl.dataset.src = s;
+      snap();
+    }
+    if(act === 'bg'){
+      var cur = hex(getComputedStyle(sel).backgroundColor === 'rgba(0, 0, 0, 0)' ? '#ffffff' : getComputedStyle(sel).backgroundColor);
+      var p = document.createElement('input'); p.type = 'color'; p.value = cur;
+      p.style.position = 'fixed'; p.style.opacity = 0; document.body.appendChild(p);
+      p.addEventListener('input', function(){ sel.style.backgroundColor = p.value; });
+      p.addEventListener('change', function(){ p.remove(); snap(); });
+      p.click();
+    }
+  });
+
+  /* ---- undo / reset ---- */
+  document.getElementById('edUndo').onclick = function(){
+    if(undo.length < 2) return; undo.pop(); apply(JSON.parse(undo[undo.length - 1])); save();
+  };
+  document.getElementById('edReset').onclick = function(){
+    if(!confirm('Throw away all your edits and go back to the original page?')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){} apply(original); undo = [JSON.stringify(original)];
+  };
+
+  /* ---- download a clean index.html ---- */
+  document.getElementById('edSave').onclick = function(){
+    clearMarks();
+    var doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[data-editor]').forEach(function(x){ x.remove(); });
+    doc.querySelectorAll('[contenteditable]').forEach(function(x){ x.removeAttribute('contenteditable'); });
+    doc.querySelectorAll('.in').forEach(function(x){ x.classList.remove('in'); });
+    var nl = doc.querySelector('#newsList'); if(nl) nl.classList.add('collapsed');
+    var nb = doc.querySelector('#newsMore'); if(nb){ nb.setAttribute('aria-expanded', 'false'); nb.textContent = 'See all news'; nb.setAttribute('hidden', ''); }
+    var ml = doc.querySelector('#menuList'); if(ml) ml.setAttribute('hidden', '');
+    var mb = doc.querySelector('.menu-btn'); if(mb) mb.setAttribute('aria-expanded', 'false');
+    var cs = doc.querySelector('#cformStatus'); if(cs) cs.textContent = '';
+    doc.querySelectorAll('.proj-panel').forEach(function(x){ x.setAttribute('hidden', ''); });
+    doc.querySelectorAll('.card[data-open]').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); });
+    doc.querySelectorAll('[class=""]').forEach(function(x){ x.removeAttribute('class'); });
+    var ti = doc.querySelector('title'); if(ti) ti.textContent = 'Syl Foisy';
+    var b = doc.querySelector('base[data-ed-base]'); if(b) b.remove();
+    doc.querySelector('body').classList.remove('ed-picking','ed-editing');
+    if(!doc.querySelector('body').getAttribute('class')) doc.querySelector('body').removeAttribute('class');
+    doc.classList.remove('rv-on'); doc.classList.remove('pv');
+    var cb = doc.querySelector('#chatBody'); if(cb) cb.setAttribute('hidden', '');
+    var ct = doc.querySelector('.chat-toggle'); if(ct) ct.setAttribute('aria-expanded', 'false');
+    /* write chosen colours and sizes into the page's own style sheet */
+    var st = doc.querySelector('style:not([data-editor])'), css = st.textContent, inl = root.style;
+    for(var k = 0; k < inl.length; k++){
+      var name = inl[k]; if(name.indexOf('--') !== 0 || name === '--ed-size') continue;
+      var val = inl.getPropertyValue(name).trim();
+      css = css.replace(new RegExp('(' + name.replace(/[-]/g,'\\-') + '\\s*:)[^;]*;'), '$1' + val + ';');
+    }
+    var fs = document.body.style.fontSize;
+    if(fs) css = css.replace(/(body\{[^}]*font:400 )[\d.]+rem/, '$1' + (parseFloat(fs)/16).toFixed(4).replace(/0+$/,'') + 'rem');
+    st.textContent = css;
+    doc.removeAttribute('style'); doc.querySelector('body').removeAttribute('style');
+    var html = '<!DOCTYPE html>\n' + doc.outerHTML.replace(/<!--EDITOR-START-->[\s\S]*?<!--EDITOR-END-->/g,'').replace('<!--I18N-->', '<script src="site-i18n.js?v=20260919d" defer><\/script>');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], {type:'text/html'})); a.download = 'index.html';
+    document.body.appendChild(a); a.click(); a.remove(); reselect();
+  };
+
+  /* ---- formatting the highlighted words ---- */
+  var range = null;
+  document.addEventListener('selectionchange', function(){
+    var s = window.getSelection(); if(!s.rangeCount) return;
+    var r = s.getRangeAt(0); if(ed.contains(r.commonAncestorContainer)) return;
+    if(regions().some(function(g){ return g.contains(r.commonAncestorContainer); })) range = r.cloneRange();
+  });
+  function restore(){
+    if(!range || range.collapsed){ alert('Turn on "Edit text", then highlight some words on the page first.'); return false; }
+    if(mode !== 'text') setMode('text');
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(range); return true;
+  }
+  function cmd(name, val){ if(!restore()) return; document.execCommand('styleWithCSS', false, true); document.execCommand(name, false, val); var s = window.getSelection(); if(s.rangeCount) range = s.getRangeAt(0).cloneRange(); snap(); }
+  document.getElementById('edFore').addEventListener('input', function(){ cmd('foreColor', this.value); });
+  document.getElementById('edBack').addEventListener('input', function(){ cmd('hiliteColor', this.value); });
+  document.getElementById('edBold').onclick = function(){ cmd('bold'); };
+  document.getElementById('edItal').onclick = function(){ cmd('italic'); };
+  document.getElementById('edUnder').onclick = function(){ cmd('underline'); };
+  function resize(f){
+    if(!restore()) return;
+    var span = document.createElement('span');
+    var base = parseFloat(getComputedStyle(range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode).fontSize);
+    span.style.fontSize = (base * f / 16).toFixed(3) + 'rem';
+    try{ range.surroundContents(span); }catch(e){ span.appendChild(range.extractContents()); range.insertNode(span); }
+    range = document.createRange(); range.selectNodeContents(span); snap();
+  }
+  document.getElementById('edBig').onclick = function(){ resize(1.15); };
+  document.getElementById('edSmall').onclick = function(){ resize(0.87); };
+  document.getElementById('edClear').onclick = function(){
+    if(!restore()) return; document.execCommand('removeFormat');
+    /* also drop colour/size spans that removeFormat leaves behind */
+    var s = window.getSelection(), r = s.getRangeAt(0);
+    var root = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode;
+    root.querySelectorAll('span[style],font').forEach(function(x){ if(r.intersectsNode(x)){ while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); } });
+    snap();
+  };
+
+  /* ---- publish / hide the project pages ---- */
+  var pubBox = document.getElementById('edPublic');
+  function syncPublic(){ var sec = document.getElementById('projects'); if(sec) pubBox.checked = sec.getAttribute('data-public') !== 'no'; }
+  pubBox.addEventListener('change', function(){ var sec = document.getElementById('projects'); if(sec){ sec.setAttribute('data-public', pubBox.checked ? 'yes' : 'no'); snap(); } });
+
+  /* ---- switch between the home page and each project page ---- */
+  document.getElementById('edPages').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || !window.sfProject) return;
+    window.sfProject(b.dataset.pv || null); select(null);
+    document.querySelectorAll('#edPages button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+
+  /* ---- start ---- */
+  original = state();
+  /* A saved draft only comes back if it was made from this same version of the page;
+     after a new edit.html arrives, the old draft is set aside instead of hiding the changes. */
+  function sig(o){ var t = o.hero + o.main, h = 0; for(var k = 0; k < t.length; k++){ h = (h * 31 + t.charCodeAt(k)) | 0; } return String(h); }
+  var SIG = sig(original);
+  try{
+    var d = localStorage.getItem(KEY);
+    if(d){ d = JSON.parse(d);
+      if(d.base === SIG) apply(d);   /* drafts from an older version are dropped silently */
+    }
+  }catch(e){}
+  syncInputs(); syncPublic(); undo = [JSON.stringify(state())];
+})();
+</script>
+<!--EDITOR-END-->
+
+</body></html>

@@ -95,7 +95,8 @@ section > .wrap > :last-child{margin-bottom:0}
 .btn.ghost:hover{background:#555;color:#fff}
 .hero-photo{position:relative;overflow:hidden;background:#cfcfcf}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.lang-home{position:absolute;top:clamp(1.25rem,3vw,2rem);right:clamp(1rem,3vw,2rem);--lang-ink:#444;--lang-bg:transparent;--lang-line:rgba(0,0,0,.25)}
+.menu-lang{margin-top:.3rem;padding:.6rem 1.2rem .5rem;border-top:1px solid #e6e6e6}
+.lang-home{position:static;--lang-ink:#222;--lang-bg:transparent;--lang-line:rgba(0,0,0,.25)}
 .lang-home .lang-btn{font-family:var(--font);-webkit-backdrop-filter:none;backdrop-filter:none}
 .lang-home .lang-pop button{font-family:var(--font)}
 
@@ -151,6 +152,11 @@ h3.sub{margin:2.75rem 0 1.1rem;font:800 1.35rem/1.1 var(--display);letter-spacin
 .cards3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:48rem}
 .proj-panel video{width:100%;max-width:52rem}
 @media (max-width:720px){ .cards3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* While the project pages are private, the cards are just pictures */
+#projects[data-public="no"] .cards:not(.cards3) .card{cursor:default}
+#projects[data-public="no"] .cards:not(.cards3) .card:hover img{transform:none}
+#projects[data-public="no"] .cards:not(.cards3) .card .t::after{content:none}
 
 /* Project page (opened in its own tab as ?p=...): only that project, everything top to bottom */
 html.pv .hero,html.pv main > section:not(#projects){display:none}
@@ -322,7 +328,6 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 
 <header class="hero" id="top">
   <div class="hero-text">
-    <div class="lang-home" data-lang-home=""></div>
     <h1><span>Syl</span><span>Foisy</span></h1>
     <p class="tagline">NASA &amp; Columbia University<br>Climate Science PhD Candidate</p>
     <div class="hero-btns">
@@ -341,6 +346,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li class="menu-lang"><div class="lang-home" data-lang-home=""></div></li>
       </ul>
     </nav>
     <img src="new_photo.jpg" alt="Syl Foisy on a cliff above the Hudson River in autumn" width="1200" height="1600" fetchpriority="high">
@@ -409,7 +415,9 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
   </section>
 
-  <section id="projects" class="tone-light">
+  <!-- PROJECT PAGES SWITCH: data-public="no" keeps the project pages closed to visitors (the cards
+       show but don't open). Change it to data-public="yes" to publish them. -->
+  <section id="projects" class="tone-light" data-public="no">
     <div class="wrap">
       <h2 class="rv">Projects</h2>
       <!-- One card per project. Each card opens that project on its own page in a new tab
@@ -612,8 +620,14 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     if(p){ var h = p.querySelector('h3'); document.title = (h ? h.textContent + ' · ' : '') + 'Syl Foisy'; window.scrollTo(0, 0); }
     else document.title = 'Syl Foisy';
   };
+  function isPublic(){ var s = document.getElementById('projects'); return !s || s.getAttribute('data-public') !== 'no'; }
+  /* private: clicking a card does nothing, and ?p=... links show the home page */
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('#projects > .wrap > .cards > .card');
+    if(c && !isPublic()) e.preventDefault();
+  }, true);
   var q = (location.search.match(/[?&]p=([a-z-]+)/) || [])[1];
-  if(q) window.sfProject(q);
+  if(q && isPublic()) window.sfProject(q);
 })();
 
 /* Let's chat: the form and links open when the title is clicked, or when any Contact link is used */
