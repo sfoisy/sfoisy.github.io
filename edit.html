@@ -226,16 +226,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margi
 .rv-on .rv.d1{transition-delay:.1s}
 .rv-on .rv.d2{transition-delay:.2s}
 .rv-on .rv.d3{transition-delay:.3s}
-/* The header settles in on load */
-@media (prefers-reduced-motion: no-preference){
-  .hero h1 span,.tagline,.hero-btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero h1 span:nth-child(2){animation-delay:.08s}
-  .tagline{animation-delay:.18s}
-  .hero-btns{animation-delay:.28s}
-  .hero-photo img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
-}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width:860px){
@@ -583,18 +573,6 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 </dialog>
 
 <script>
-/* Gentle reveal: sections fade up once as they scroll into view. Nothing moves for
-   visitors who ask for reduced motion, or in browsers without IntersectionObserver. */
-(function(){
-  var els = [].slice.call(document.querySelectorAll('.rv'));
-  if(!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  document.documentElement.classList.add('rv-on');
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(el){ io.observe(el); });
-})();
-
 /* News: the first three show; "See all news" opens the rest in place */
 (function(){
   var list = document.getElementById('newsList'), btn = document.getElementById('newsMore');
