@@ -105,6 +105,7 @@ section > .wrap > :last-child{margin-bottom:0}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,7vw,6rem);align-items:start}
 .about-grid img{width:100%;aspect-ratio:1.05/1;object-fit:cover}
 .about-grid p{font-size:1.0625rem}
+#about .about-grid{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(2rem,5vw,4.5rem)}
 
 /* ---------- 3. News ---------- */
 .news{list-style:none;margin:0;padding:0;max-width:52rem}
@@ -132,6 +133,8 @@ section > .wrap > :last-child{margin-bottom:0}
 .card{display:block;color:var(--ink);line-height:1.4;align-self:start}
 .card:hover{text-decoration:none}
 .card .pic{overflow:hidden;aspect-ratio:4/5;background:rgba(127,127,127,.2)}
+#projects > .wrap > .cards .pic{aspect-ratio:1/1}
+#projects > .wrap > .cards .t{text-align:center}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.04)}
 .card .t{display:block;margin-top:.85rem;font:800 1.15rem/1.2 var(--display);letter-spacing:-.02em;color:var(--accent)}
@@ -216,6 +219,10 @@ a.ov-link:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-
 .btn.light{border:0;cursor:pointer;font-family:inherit;background:#ebebeb;color:#000}
 .btn.light:hover{background:#fff;color:#000}
 .btn.light:disabled{opacity:.6;cursor:default}
+.tone-light .btn.light{background:#555;color:#fff}
+.tone-light .btn.light:hover,.tone-light .chat-toggle[aria-expanded="true"]{background:#2e2e2e;color:#fff}
+.tone-light .cform input,.tone-light .cform textarea{background:#fff}
+.tone-light .cform input:focus,.tone-light .cform textarea:focus{outline-color:#000}
 .cform-status{font-size:.95rem}
 @media (max-width:560px){ .cform .row2{grid-template-columns:1fr} }
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:clamp(3.5rem,7vw,5.5rem);padding:1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom));border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
@@ -329,9 +336,8 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menuList" aria-label="Menu"><span></span><span></span><span></span></button>
       <ul class="menu-list" id="menuList" hidden>
         <li><a href="#about">About</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="#science">Science</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#news">News</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">CV</a></li>
         <li class="menu-lang"><div class="lang-home" data-lang-home=""></div></li>
@@ -357,52 +363,6 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
   </section>
 
-  <section id="news" class="tone-light">
-    <div class="wrap">
-      <div class="news-grid">
-      <div class="rv d1">
-      <h2>News</h2>
-      <!-- ALL the news lives here. Add new entries at the TOP. The first three show; the rest
-           open in place with "See all news" (the button only appears once there are more than three). -->
-    <ul class="news collapsed" id="newsList">
-      <li><time datetime="2026-12-11">December 11, 2026</time><span>I gave an invited talk at AGU in San Francisco, CA!</span></li>
-      <li><time datetime="2026-10-14">October 14, 2026</time><span>I gave a talk at AeroCom in Fukuoka, Japan!</span></li>
-      <li><time datetime="2026-10-07">October 7, 2026</time><span>My first pre-print was posted! <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">Link here</a>.</span></li>
-      <li><time datetime="2026-09-24">September 24, 2026</time><span>I gave an invited talk for Secret Science Club! <a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Link here</a>.</span></li>
-      <li><time datetime="2026-06-03">June 3, 2026</time><span>I finished walking 250 miles from NYC to DC! <a href="walk.html">Check it out here</a>. :)</span></li>
-      <li><time datetime="2026-06-01">June 1, 2026</time><span>I was interviewed about my experiences on Scratch! <a href="https://mitchresnick.substack.com/p/guest-gwyn-chilcoat-and-sylvain-foisy" target="_blank" rel="noopener">Link here</a>.</span></li>
-      <li><time datetime="2026-05-31">May 31, 2026</time><span>I hosted a Reddit AMA about climate and weather science! <a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Link here</a>.</span></li>
-      <li><time datetime="2026-03-30">March 30, 2026</time><span>I gave an invited talk at NASA Goddard in Greenbelt, Maryland!</span></li>
-      <li><time datetime="2025-12-17">December 17, 2025</time><span>I gave a talk at the American Geophysical Union in New Orleans, LA!</span></li>
-      <li><time datetime="2025-10-15">October 15, 2025</time><span>I gave a talk at AeroCom at L'Université Paris-Saclay, France!</span></li>
-    </ul>
-      <p class="more"><button type="button" class="more-toggle" id="newsMore" aria-controls="newsList" aria-expanded="false" hidden="">See all news</button></p>
-      </div>
-      <img class="news-pic rv d2" src="snowww.jpg" alt="Syl grinning in a snowstorm, glasses and hat covered in snow" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <section id="science" class="tone-dark">
-    <div class="wrap">
-      <h2 class="rv">Science</h2>
-      <div class="about-grid">
-        <img class="rv" src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club at the Hudson River Park Wetlab" loading="lazy" decoding="async">
-        <div class="rv d1">
-      <p class="sci-intro">Syl studies tiny airborne particles -- aerosols -- and their impact on clouds by combining NASA satellite mission data with climate model simulations. He is advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
-      <!-- Papers, newest first. Copy an <li> to add one; put your own name in <span class="me">. -->
-      <ul class="pubs">
-        <li>
-          <span class="au"><span class="me">S. Foisy</span>, S. Bauer, K. Tsigaridis, O. Hasekamp &amp; G. Fu,</span>
-          <span class="ti">Mutual constraints on global aerosol composition from novel PACE data and ModelE</span>
-          <span class="ve">ACP (in review) <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">[preprint]</a></span>
-        </li>
-      </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- PROJECT PAGES SWITCH: data-public="no" keeps the project pages closed to visitors (the cards
        show but don't open). Change it to data-public="yes" to publish them. -->
   <section id="projects" class="tone-light" data-public="no">
@@ -418,7 +378,18 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       </div>
       <div class="proj-panel" id="p-science" hidden="">
         <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">I love talking about aerosols and clouds, whether to a conference room of atmospheric scientists or a crowd at a pier on the Hudson.</p>
+        <p class="intro">Syl studies tiny airborne particles -- aerosols -- and their impact on clouds by combining NASA satellite mission data with climate model simulations. He is advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
+    <h3 class="sub">Papers</h3>
+      <!-- Papers, newest first. Copy an <li> to add one; put your own name in <span class="me">. -->
+      <ul class="pubs">
+        <li>
+          <span class="au"><span class="me">S. Foisy</span>, S. Bauer, K. Tsigaridis, O. Hasekamp &amp; G. Fu,</span>
+          <span class="ti">Mutual constraints on global aerosol composition from novel PACE data and ModelE</span>
+          <span class="ve">ACP (in review) <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">[preprint]</a></span>
+        </li>
+      </ul>
+    <h3 class="sub">Outreach</h3>
+    <p style="max-width:44rem">I love talking about aerosols and clouds, whether to a conference room of atmospheric scientists or a crowd at a pier on the Hudson.</p>
     <div class="gallery">
       <div class="tile" data-src="agu26.jpg" data-outlet="AGU Annual Meeting" data-title="Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE" data-where="San Francisco, CA · 2026" data-href="">
         <button type="button" class="tile-open" aria-label="Open photo: Syl giving an invited talk at AGU"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:0% 50%" loading="lazy" decoding="async"></button>
@@ -519,7 +490,33 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
   </section>
 
-  <section id="contact" class="tone-dark">
+  <section id="news" class="tone-dark">
+    <div class="wrap">
+      <div class="news-grid">
+      <div class="rv d1">
+      <h2>News</h2>
+      <!-- ALL the news lives here. Add new entries at the TOP. The first three show; the rest
+           open in place with "See all news" (the button only appears once there are more than three). -->
+    <ul class="news collapsed" id="newsList">
+      <li><time datetime="2026-12-11">December 11, 2026</time><span>I gave an invited talk at AGU in San Francisco, CA!</span></li>
+      <li><time datetime="2026-10-14">October 14, 2026</time><span>I gave a talk at AeroCom in Fukuoka, Japan!</span></li>
+      <li><time datetime="2026-10-07">October 7, 2026</time><span>My first pre-print was posted! <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-09-24">September 24, 2026</time><span>I gave an invited talk for Secret Science Club! <a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-06-03">June 3, 2026</time><span>I finished walking 250 miles from NYC to DC! <a href="walk.html">Check it out here</a>. :)</span></li>
+      <li><time datetime="2026-06-01">June 1, 2026</time><span>I was interviewed about my experiences on Scratch! <a href="https://mitchresnick.substack.com/p/guest-gwyn-chilcoat-and-sylvain-foisy" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-05-31">May 31, 2026</time><span>I hosted a Reddit AMA about climate and weather science! <a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Link here</a>.</span></li>
+      <li><time datetime="2026-03-30">March 30, 2026</time><span>I gave an invited talk at NASA Goddard in Greenbelt, Maryland!</span></li>
+      <li><time datetime="2025-12-17">December 17, 2025</time><span>I gave a talk at the American Geophysical Union in New Orleans, LA!</span></li>
+      <li><time datetime="2025-10-15">October 15, 2025</time><span>I gave a talk at AeroCom at L'Université Paris-Saclay, France!</span></li>
+    </ul>
+      <p class="more"><button type="button" class="more-toggle" id="newsMore" aria-controls="newsList" aria-expanded="false" hidden="">See all news</button></p>
+      </div>
+      <img class="news-pic rv d2" src="snowww.jpg" alt="Syl grinning in a snowstorm, glasses and hat covered in snow" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="tone-light">
     <div class="wrap">
       <p class="note rv d1">Reach out about anything. I usually reply within a day or two. :)</p>
       <button type="button" class="btn light chat-toggle rv d1" aria-expanded="false" aria-controls="chatBody">Let's chat</button>
