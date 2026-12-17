@@ -200,12 +200,9 @@ a.ov-link:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-
 #contact{padding-bottom:0}
 .chat-grid{display:flex;flex-wrap:wrap;gap:1.25rem clamp(2rem,5vw,4rem)}
 .chat-grid .k{display:block;font-weight:700}
-#contact h2{margin-bottom:0}
-.chat-toggle{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em}
-.chat-toggle:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.chat-toggle .chev{display:inline-block;font-weight:400;font-size:.8em;transition:transform .3s}
-.chat-toggle[aria-expanded="true"] .chev{transform:rotate(45deg)}
-#chatBody{padding-top:2.25rem;animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+.chat-toggle{margin-bottom:2.75rem}
+.chat-toggle[aria-expanded="true"]{margin-bottom:1.75rem;background:#fff}
+#chatBody{animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
 #contact .note{margin:0 0 2rem;font-size:1.125rem}
 .cform{display:grid;gap:1rem;max-width:40rem;margin-bottom:3rem}
 .cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -425,8 +422,8 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       <div class="cards">
         <a class="card rv" href="?p=science" target="_blank" rel="noopener"><div class="pic"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:12% 50%" loading="lazy" decoding="async"></div><span class="t">Science</span></a>
         <a class="card rv d1" href="?p=sculpting" target="_blank" rel="noopener"><div class="pic"><img src="snow4.png" alt="A 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><span class="t">Sculpting</span></a>
-        <a class="card rv d2" href="?p=misc" target="_blank" rel="noopener"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
-        <a class="card rv d3" href="?p=music" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="A TikTok video: guess the song" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
+        <a class="card rv d2" href="?p=music" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="A TikTok video: guess the song" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
+        <a class="card rv d3" href="?p=misc" target="_blank" rel="noopener"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
       </div>
       <div class="proj-panel" id="p-science" hidden="">
         <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
@@ -493,6 +490,19 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       </div>
     </div>
       </div>
+      <div class="proj-panel" id="p-music" hidden="">
+        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <p class="intro">I play violin, and I film and edit music videos with Gretchen Koehler in the St. Lawrence River Valley.</p>
+    <div class="cards cards3">
+        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Koehler•Foisy films</h3>
+    <ul class="pubs">
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/2470669033241387/" target="_blank" rel="noopener">Viva La Vida · Coldplay</a></span><span class="ve">The Munter Trail, Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/317870526092954/" target="_blank" rel="noopener">Good to Be Alive · Andy Grammer</a></span><span class="ve">Featuring the murals of Potsdam, NY</span></li>
+      <li><span class="ti"><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">All of our films</a></span><span class="ve">On the Koehler•Foisy Films page</span></li>
+    </ul>
+      </div>
       <div class="proj-panel" id="p-misc" hidden="">
         <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
         <p class="intro">Long walks, paper airplanes and the internet.</p>
@@ -515,27 +525,14 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       <li><span class="ti"><a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Reddit AMA</a></span><span class="ve">I hosted an AMA about climate and weather science, May 2026</span></li>
     </ul>
       </div>
-      <div class="proj-panel" id="p-music" hidden="">
-        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">I play violin, and I film and edit music videos with Gretchen Koehler in the St. Lawrence River Valley.</p>
-    <div class="cards cards3">
-        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
-    </div>
-    <h3 class="sub">Koehler•Foisy films</h3>
-    <ul class="pubs">
-      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/2470669033241387/" target="_blank" rel="noopener">Viva La Vida · Coldplay</a></span><span class="ve">The Munter Trail, Potsdam, NY</span></li>
-      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/317870526092954/" target="_blank" rel="noopener">Good to Be Alive · Andy Grammer</a></span><span class="ve">Featuring the murals of Potsdam, NY</span></li>
-      <li><span class="ti"><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">All of our films</a></span><span class="ve">On the Koehler•Foisy Films page</span></li>
-    </ul>
-      </div>
     </div>
   </section>
 
   <section id="contact" class="tone-dark">
     <div class="wrap">
-      <h2 class="rv"><button type="button" class="chat-toggle" aria-expanded="false" aria-controls="chatBody">Let's chat! <span class="chev" aria-hidden="true">+</span></button></h2>
+      <p class="note rv d1">Reach out about anything. I usually reply within a day or two. :)</p>
+      <button type="button" class="btn light chat-toggle rv d1" aria-expanded="false" aria-controls="chatBody">Let's chat</button>
       <div id="chatBody" hidden>
-      <p class="note">Reach out about anything. I usually reply within a day or two. :)</p>
       <!-- Contact form: messages are delivered to Syl's email by FormSubmit (formsubmit.co).
            The very first message sends a one-time activation email to that address. -->
       <form class="cform" id="cform" action="https://formsubmit.co/sylfoisy@gmail.com" method="POST">
@@ -549,13 +546,13 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <label>Message<textarea name="message" rows="5" required></textarea></label>
         <div class="send"><button type="submit" class="btn light">Send</button><span class="cform-status" id="cformStatus" role="status"></span></div>
       </form>
+      </div>
       <div class="chat-grid">
         <div><span class="k">Research</span><a href="https://scholar.google.com/citations?user=y4Nk1cAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
         <div><span class="k">Work</span><a href="https://www.linkedin.com/in/syl-foisy-955b1b311/" target="_blank" rel="noopener">LinkedIn</a></div>
         <div><span class="k">Videos</span><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></div>
         <div><span class="k">Social</span><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></div>
         <div><span class="k">CV</span><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">Download</a></div>
-      </div>
       </div>
       <footer>
         <span>Syl Foisy</span>
