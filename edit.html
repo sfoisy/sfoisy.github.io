@@ -69,7 +69,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 section > .wrap > :last-child{margin-bottom:0}
 
 /* ---------- 1. Header ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"text photo" "strip photo";min-height:min(100vh,46rem);background:var(--hero-bg)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"text photo" "strip photo";min-height:min(100vh,46rem);background:var(--hero-bg)}
 .hero-text{grid-area:text}
 .hero-photo{grid-area:photo}
 .hero-text{position:relative;display:flex;flex-direction:column;padding:clamp(2.25rem,6vw,4.5rem) var(--pad) 0 var(--inset)}
@@ -243,8 +243,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margi
   .hero-text{padding:calc(2.25rem + env(safe-area-inset-top)) var(--inset) 0}
   .hero-photo{aspect-ratio:4/5}
   .about-grid{grid-template-columns:minmax(0,1fr)}
+  #about .about-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  #about .about-grid img{max-width:30rem}
+  /* News photo: a small square tucked to the right of the "News" title */
+  .news-grid{position:relative}
+  .news-pic{position:absolute;top:0;right:0;width:4.25rem;max-width:none;aspect-ratio:1/1}
   .news-grid{grid-template-columns:minmax(0,1fr)}
-  .news-pic{max-width:20rem}
   .news li{grid-template-columns:minmax(0,1fr);gap:.1rem}
   .news time{font-size:.875rem}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -331,8 +335,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   </div>
   <!-- The banner photo: along the bottom of the grey panel on wide screens, under the portrait on phones -->
   <img class="hero-strip" src="bottombanner.jpg" alt="Four sunsets over mountains, hills and a lake" decoding="async">
-  <div class="hero-photo">
-    <nav class="menu" aria-label="Page menu">
+  <nav class="menu" aria-label="Page menu">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menuList" aria-label="Menu"><span></span><span></span><span></span></button>
       <ul class="menu-list" id="menuList" hidden>
         <li><a href="#about">About</a></li>
@@ -343,6 +346,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <li class="menu-lang"><div class="lang-home" data-lang-home=""></div></li>
       </ul>
     </nav>
+  <div class="hero-photo">
     <img src="new_photo.jpg" alt="Syl Foisy on a cliff above the Hudson River in autumn" width="1200" height="1600" fetchpriority="high">
   </div>
 </header>
