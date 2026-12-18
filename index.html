@@ -178,6 +178,24 @@ html.pv .tile .ov{position:static;display:flex;opacity:1;background:none;padding
 html.pv .tile .ov-link{color:var(--ink)}
 html.pv .tile .t{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
 
+/* Science page articles: a 2 x 2 grid of equal cards, photo and bold title */
+.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2rem);max-width:52rem;margin:2.25rem 0 0}
+.article{display:block;color:var(--ink);text-decoration:none}
+main > section a.article{text-decoration:none}
+.article .pic{overflow:hidden;aspect-ratio:1/1;background:rgba(127,127,127,.2)}
+.article img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.article:hover img{transform:scale(1.04)}
+.a-t{text-align:center;margin:.8rem 0 0;font:800 clamp(1.1rem,2vw,1.35rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--accent)}
+button.article.flip{all:unset;display:block;cursor:pointer;color:var(--ink)}
+.flip .pic{position:relative}
+.flip .pic img.b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.flip.on .pic img.b{opacity:1}
+.articles.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:clamp(1rem,2vw,1.5rem)}
+.articles.four .a-t{font-size:clamp(1rem,1.5vw,1.1rem)}
+.a-t .yr{font-family:var(--font);font-weight:400;letter-spacing:0}
+@media (max-width:860px){ .articles.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .articles{grid-template-columns:minmax(0,1fr)} .articles.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
 /* ---------- 6. Photo grids (inside the project panels) ---------- */
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem)}
 .tile{position:relative;aspect-ratio:1;overflow:hidden;background:#f0f0f0}
@@ -381,78 +399,27 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       </div>
       <div class="proj-panel" id="p-science" hidden="">
         <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">Syl studies tiny airborne particles -- aerosols -- and their impact on clouds by combining NASA satellite mission data with climate model simulations. He is advised by Dr. Susanne Bauer and Dr. Kostas Tsigaridis.</p>
-    <h3 class="sub">Papers</h3>
-      <!-- Papers, newest first. Copy an <li> to add one; put your own name in <span class="me">. -->
-      <ul class="pubs">
-        <li>
-          <span class="au"><span class="me">S. Foisy</span>, S. Bauer, K. Tsigaridis, O. Hasekamp &amp; G. Fu,</span>
-          <span class="ti">Mutual constraints on global aerosol composition from novel PACE data and ModelE</span>
-          <span class="ve">ACP (in review) <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5135/" target="_blank" rel="noopener">[preprint]</a></span>
-        </li>
-      </ul>
-    <h3 class="sub">Outreach</h3>
-    <p style="max-width:44rem">I love talking about aerosols and clouds, whether to a conference room of atmospheric scientists or a crowd at a pier on the Hudson.</p>
-    <div class="gallery">
-      <div class="tile" data-src="agu26.jpg" data-outlet="AGU Annual Meeting" data-title="Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE" data-where="San Francisco, CA · 2026" data-href="">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl giving an invited talk at AGU"><img src="agu26.jpg" alt="Syl giving an invited talk at AGU" style="object-position:0% 50%" loading="lazy" decoding="async"></button>
-        <div class="ov"><div class="ov-link"><span class="o">AGU Annual Meeting</span><span class="t">Invited talk: Mutual constraints on global aerosol composition from novel PACE data and ModelE</span><span class="w">San Francisco, CA · 2026</span></div></div>
-      </div>
-      <div class="tile" data-src="ssc_talk.jpg" data-outlet="Hudson River Park Wetlab" data-cta="Open the event page" data-title="Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow" data-where="Manhattan, NY · 2026" data-href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl giving a talk at Secret Science Club"><img src="ssc_talk.jpg" alt="Syl giving a talk at Secret Science Club" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener"><span class="o">Hudson River Park Wetlab</span><span class="t">Science After Dark! Secret Science Club with Syl Foisy, Andrea Silverman, and Ricardo Toledo-Crow</span><span class="w">Manhattan, NY · 2026</span></a></div>
-      </div>
-      <div class="tile" data-src="insidenews.png" data-outlet="Inside Climate News" data-title="A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather" data-where="Washington, DC · 2026" data-href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/">
-        <button type="button" class="tile-open" aria-label="Open photo: Syl with two others in Washington, DC"><img src="insidenews.png" alt="Syl with two others in Washington, DC" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://insideclimatenews.org/news/06062026/museum-of-unnatural-disasters-highlights-extreme-weather-risks/" target="_blank" rel="noopener"><span class="o">Inside Climate News</span><span class="t">A New DC ‘Museum’ Raises Awareness About the Looming Consequences of Extreme Weather</span><span class="w">Washington, DC · 2026</span></a></div>
-      </div>
+    <!-- Articles: four equal cards. Titles can be edited in edit.html (or here). To make a card open
+         its article, turn its <div class="article"> into <a class="article" href="your-page.html">. -->
+    <div class="articles four">
+      <div class="article"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Modeling aerosols<br>(PhD work)</h4></div>
+      <div class="article"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></div>
+      <a class="article" href="walk.html"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
+      <div class="article"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></div>
     </div>
-    <h3 class="sub">Talks</h3>
-    <ul class="pubs">
-      <li><span class="ti">Invited talk, American Geophysical Union Annual Meeting</span><span class="ve">San Francisco, CA · December 2026</span></li>
-      <li><span class="ti">AeroCom Workshop</span><span class="ve">Fukuoka, Japan · October 2026</span></li>
-      <li><span class="ti"><a href="https://events.humanitix.com/science-after-dark-ask-a-scientist-pier-40-wetlab-lycrkmfd" target="_blank" rel="noopener">Invited talk, Secret Science Club at the Hudson River Park Wetlab</a></span><span class="ve">Manhattan, NY · September 2026</span></li>
-      <li><span class="ti">Invited talk, NASA Goddard Space Flight Center</span><span class="ve">Greenbelt, MD · March 2026</span></li>
-      <li><span class="ti">American Geophysical Union Annual Meeting</span><span class="ve">New Orleans, LA · December 2025</span></li>
-      <li><span class="ti">AeroCom Workshop, Université Paris-Saclay</span><span class="ve">France · October 2025</span></li>
-    </ul>
       </div>
       <div class="proj-panel" id="p-sculpting" hidden="">
         <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">Every big snowfall is an excuse to build something enormous. My sculptures have reached 24 feet tall, and a few of them made the news.</p>
-    <h3 class="sub">Snow</h3>
-    <div class="gallery">
-      <div class="tile" data-src="snow2.png" data-outlet="Columbia Spectator" data-title="Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm" data-where="Manhattan, NY · 2026" data-href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/">
-        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Manhattan, NY"><img src="snow2.png" alt="Giant snowman in Manhattan, NY" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener"><span class="o">Columbia Spectator</span><span class="t">Buster the Snowman: Meet the minds behind the 13-foot tall sculpture that took campus by (snow)storm</span><span class="w">Manhattan, NY · 2026</span></a></div>
-      </div>
-      <div class="tile" data-src="snow4.png" data-outlet="NewYorkUpstate.com" data-title="See the massive 24-foot snowman stopping traffic in Upstate NY" data-where="Potsdam, NY · 2025" data-href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html">
-        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="snow4.png" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html" target="_blank" rel="noopener"><span class="o">NewYorkUpstate.com</span><span class="t">See the massive 24-foot snowman stopping traffic in Upstate NY</span><span class="w">Potsdam, NY · 2025</span></a></div>
-      </div>
-      <div class="tile" data-src="snow5.png" data-outlet="The Williams Record" data-title="Syl Foisy ’24 defrosts ice sculpture tradition for this year’s Winter Carnival festivities" data-where="Williamstown, MA · 2024" data-href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/">
-        <button type="button" class="tile-open" aria-label="Open photo: Commissioned ice throne in Williamstown, MA"><img src="snow5.png" alt="Commissioned ice throne in Williamstown, MA" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/" target="_blank" rel="noopener"><span class="o">The Williams Record</span><span class="t">Syl Foisy ’24 defrosts ice sculpture tradition for this year’s Winter Carnival festivities</span><span class="w">Williamstown, MA · 2024</span></a></div>
-      </div>
-      <div class="tile" data-src="snow7.png" data-outlet="NEWS10" data-title="The Upside: Williams College student creates 15 foot snowman" data-where="Williamstown, MA · 2022" data-href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/">
-        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Williamstown, MA"><img src="snow7.png" alt="Giant snowman in Williamstown, MA" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener"><span class="o">NEWS10</span><span class="t">The Upside: Williams College student creates 15 foot snowman</span><span class="w">Williamstown, MA · 2022</span></a></div>
-      </div>
-      <div class="tile" data-src="potsdam_snow.jpg" data-outlet="North Country Public Radio" data-title="Got big snow? Build a snowman!" data-where="Potsdam, NY · 2021" data-href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman">
-        <button type="button" class="tile-open" aria-label="Open photo: Giant snowman in Potsdam, NY"><img src="potsdam_snow.jpg" alt="Giant snowman in Potsdam, NY" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener"><span class="o">North Country Public Radio</span><span class="t">Got big snow? Build a snowman!</span><span class="w">Potsdam, NY · 2021</span></a></div>
-      </div>
-      <div class="tile" data-src="snow6.png" data-outlet="" data-title="Snow sculpture at night" data-where="" data-href="">
-        <button type="button" class="tile-open" aria-label="Open photo: Lit-up snow sculpture at night"><img src="snow6.png" alt="Lit-up snow sculpture at night" loading="lazy" decoding="async"></button>
-        <div class="ov"><div class="ov-link"><span class="t">Snow sculpture at night</span><span class="w"></span></div></div>
-      </div>
-    </div>
-    <h3 class="sub">Everything else</h3>
-    <div class="gallery">
-      <div class="tile" data-src="origami.png" data-outlet="The Williams Record" data-title="1,000 paper cranes and a welding project: one entry’s First Days activity" data-where="Williamstown, MA · 2020" data-href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/">
-        <button type="button" class="tile-open" aria-label="Open photo: 1,000 paper cranes in Williamstown, MA"><img src="origami.png" alt="1,000 paper cranes in Williamstown, MA" loading="lazy" decoding="async"></button>
-        <div class="ov"><a class="ov-link" href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener"><span class="o">The Williams Record</span><span class="t">1,000 paper cranes and a welding project: one entry’s First Days activity</span><span class="w">Williamstown, MA · 2020</span></a></div>
-      </div>
+    <!-- Sculptures: square photo and centred title for each. Cards with press coverage open the article. -->
+    <div class="articles four">
+      <div class="article"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></div>
+      <a class="article" href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
+      <a class="article" href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html" target="_blank" rel="noopener"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
+      <a class="article" href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/" target="_blank" rel="noopener"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
+      <div class="article"><div class="pic"><img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async"></div><h4 class="a-t">Snow castle <span class="yr">(2023)</span></h4></div>
+      <a class="article" href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener"><div class="pic"><img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Big Fella <span class="yr">(2022)</span></h4></a>
+      <a class="article" href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener"><div class="pic"><img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Unnamed giant <span class="yr">(2021)</span></h4></a>
+      <a class="article" href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener"><div class="pic"><img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async"></div><h4 class="a-t">1000 cranes <span class="yr">(2020)</span></h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-music" hidden="">
@@ -482,6 +449,11 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
         <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener"><div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make the best airplane</span><span class="s">85.3M views on TikTok</span></a>
         <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener"><div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make a flying paper butterfly</span><span class="s">77.4M views on TikTok</span></a>
+    </div>
+    <h3 class="sub">Running</h3>
+    <!-- Click the photo to see the second one -->
+    <div class="articles four">
+      <button type="button" class="article flip"><div class="pic"><img src="xCmakeit.png" alt="Syl and a friend after a cross country race at Williams" loading="lazy" decoding="async"><img class="b" src="xc.png" alt="Syl and a friend at the Purple Valley Classic cross country race" loading="lazy" decoding="async"></div><h4 class="a-t">Cross country at Williams</h4></button>
     </div>
     <h3 class="sub">Find me</h3>
     <ul class="pubs">
@@ -705,6 +677,9 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     if(Math.abs(dx) > 50 && tiles.length > 1) show(i + (dx < 0 ? 1 : -1));
   }, {passive:true});
 })();
+
+/* Photo flip: clicking a .flip card shows its second photo, clicking again goes back */
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.flip'); if(b && !document.documentElement.hasAttribute('data-editing')) b.classList.toggle('on'); });
 
 /* Menu: the three-line button on the portrait opens a list of the page's sections */
 (function(){
