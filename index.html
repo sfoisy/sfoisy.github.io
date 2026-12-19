@@ -758,7 +758,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   var pos = {}, cur = '';
   window.sfProject = function(key){
     var p = key && document.getElementById('p-' + key);
-    pos[cur] = window.scrollY; cur = p ? key : '';
+    pos[cur] = window.scrollY; cur = p ? key : ''; window.sfCurrent = cur;
     document.querySelectorAll('.proj-panel').forEach(function(x){ x.hidden = x !== p; });
     document.documentElement.classList.toggle('pv', !!p);
     if(p){ var h = p.querySelector('h3'); document.title = (h ? h.textContent + ' · ' : '') + 'Syl Foisy'; }
@@ -799,7 +799,10 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     try{ history.pushState({p:k}, '', '?p=' + k); }catch(x){}
   });
   window.addEventListener('popstate', function(){
-    var k = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1]; window.sfProject(k || null);
+    /* only switch when the page itself changed (a #section link also fires this, and must just scroll) */
+    var k = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1] || '';
+    if(k === (window.sfCurrent || '')) return;
+    window.sfProject(k || null);
   });
 })();
 
