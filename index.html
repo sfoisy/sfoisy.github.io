@@ -228,6 +228,9 @@ html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
    the post is ready. In edit.html, tick "This post is public" to publish one. */
 a.article.soon{cursor:default}
 a.article.soon:hover img{transform:none}
+a.article .a-t::after{content:" \2192";font-family:var(--font);font-weight:400;opacity:0;transition:opacity .2s}
+a.article:hover .a-t::after{opacity:1}
+a.article.soon .a-t::after{content:none}
 .articles.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:clamp(1rem,2vw,1.5rem)}
 .articles.four .a-t{font-size:clamp(1rem,1.5vw,1.1rem)}
 .a-t .yr{font-family:var(--font);font-weight:400;letter-spacing:0}
@@ -432,16 +435,16 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   <section id="projects" class="tone-light" data-public="yes">
     <div class="wrap">
       <h2 class="rv">Projects</h2>
-      <!-- One card per project. Each card opens that project on its own page in a new tab
+      <!-- One card per project. Each card opens that project on its own page
            (sylfoisy.com/?p=science and so on); the project content lives in the panels below. -->
       <div class="cards">
-        <a class="card rv" href="?p=science" target="_blank" rel="noopener"><div class="pic"><img src="scinece2.png" alt="Syl in a NASA T-shirt pointing up at the PACE satellite" loading="lazy" decoding="async"></div><span class="t">Science</span></a>
-        <a class="card rv d1" href="?p=sculpting" target="_blank" rel="noopener"><div class="pic"><img src="sculpting.png" alt="Syl next to a giant snowman" loading="lazy" decoding="async"></div><span class="t">Sculpting</span></a>
-        <a class="card rv d2" href="?p=music" target="_blank" rel="noopener"><div class="pic"><img src="music.png" alt="Syl holding a violin" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
-        <a class="card rv d3" href="?p=misc" target="_blank" rel="noopener"><div class="pic"><img src="misccc.png" alt="Syl jumping in front of the sunrise and geothermal steam in Iceland" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
+        <a class="card rv" href="?p=science"><div class="pic"><img src="scinece2.png" alt="Syl in a NASA T-shirt pointing up at the PACE satellite" loading="lazy" decoding="async"></div><span class="t">Science</span></a>
+        <a class="card rv d1" href="?p=sculpting"><div class="pic"><img src="sculpting.png" alt="Syl next to a giant snowman" loading="lazy" decoding="async"></div><span class="t">Sculpting</span></a>
+        <a class="card rv d2" href="?p=music"><div class="pic"><img src="music.png" alt="Syl holding a violin" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
+        <a class="card rv d3" href="?p=misc"><div class="pic"><img src="misccc.png" alt="Syl jumping in front of the sunrise and geothermal steam in Iceland" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
       </div>
       <div class="proj-panel" id="p-science" hidden="">
-        <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+        <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Articles: four equal cards. Each opens its post (further down, id="p-...") -->
     <div class="articles four">
       <a class="article soon" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
@@ -451,7 +454,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
       </div>
       <div class="proj-panel" id="p-sculpting" hidden="">
-        <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+        <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Sculptures: square photo and centred title for each. Cards with press coverage open the article. -->
     <div class="articles four">
       <a class="article soon" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></a>
@@ -465,7 +468,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
       </div>
       <div class="proj-panel" id="p-music" hidden="">
-        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Music: square photo and centred title for each -->
     <div class="articles four">
       <a class="article soon" href="?p=music-videos"><div class="pic"><img src="music_video.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
@@ -473,7 +476,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
       </div>
       <div class="proj-panel" id="p-misc" hidden="">
-        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Misc: square photo and centred title for each -->
     <div class="articles four">
       <a class="article" href="?p=scratch"><div class="pic"><img src="scratchtitle.png" alt="Syl holding a laptop showing his Scratch games" loading="lazy" decoding="async"></div><h4 class="a-t">Scratch games</h4></a>
@@ -748,7 +751,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   });
 })();
 
-/* Project pages: a card opens sylfoisy.com/?p=<project> in a new tab, which shows only that
+/* Project pages: a card opens sylfoisy.com/?p=<project> in the same tab, which shows only that
    project, top to bottom. window.sfProject(key) switches the view in place (the editor uses it). */
 (function(){
   /* each view remembers where you were scrolled, so going back lands you in the same spot */
@@ -787,7 +790,10 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
    the view in place, and the browser's back button works. */
 (function(){
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('main a[href^="?p="]'); if(!a || a.target || e.metaKey || e.ctrlKey) return;
+    if(e.metaKey || e.ctrlKey || !e.target.closest) return;
+    var home = e.target.closest('main a.panel-x[href="./"]');
+    if(home){ e.preventDefault(); window.sfProject(null); try{ history.pushState({}, '', location.pathname); }catch(x){} return; }
+    var a = e.target.closest('main a[href^="?p="]'); if(!a || a.target) return;
     var k = a.getAttribute('href').slice(3), pp = document.getElementById('p-' + k); if(!pp) return;
     e.preventDefault(); if(pp.hasAttribute('data-draft')) return; window.sfProject(k);
     try{ history.pushState({p:k}, '', '?p=' + k); }catch(x){}
