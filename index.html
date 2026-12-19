@@ -6,6 +6,7 @@
 
 
 
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Syl Foisy</title>
 <meta name="description" content="Syl Foisy, PhD Candidate in Atmospheric Science at NASA GISS / Columbia University.">
@@ -168,6 +169,7 @@ html.pv #projects > .wrap > h2,html.pv #projects > .wrap > .cards{display:none}
 html.pv .proj-panel{margin-top:0;padding-top:0;border-top:0;animation:none}
 html.pv .panel-head{flex-direction:column-reverse;align-items:flex-start;gap:1.25rem}
 html.pv .panel-head h3{font-size:clamp(2.6rem,6vw,4.25rem)}
+html.pv .post .panel-head h3{font-size:clamp(2rem,4vw,2.75rem);line-height:1.1;letter-spacing:-.025em}
 html.pv .panel-x{font-size:.95rem;text-decoration:none}
 html.pv .gallery,html.pv .cards3{grid-template-columns:minmax(0,1fr);max-width:44rem;gap:2.25rem}
 html.pv .cards3{max-width:24rem}
@@ -190,6 +192,38 @@ button.article.flip{all:unset;display:block;cursor:pointer;color:var(--ink)}
 .flip .pic{position:relative}
 .flip .pic img.b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
 .flip.on .pic img.b{opacity:1}
+/* Posts: one simple column. Each post is a panel below; its card opens it with ?p=<name>. */
+.post-body{max-width:38rem}
+.post-body > .post-meta{margin:0 0 2.5rem;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.post-body > img,.post-body > figure img{display:block;width:100%;max-width:30rem;height:auto;margin:0 0 1.75rem}
+.post-body > p{font-size:1.125rem;line-height:1.7;margin:0 0 1.25rem}
+.post-body h4{font:800 1.15rem/1.2 var(--display);letter-spacing:-.02em;margin:2.25rem 0 .75rem}
+.post-links{list-style:none;padding:0;margin:0}
+.post-links li{padding:.6rem 0;border-top:1px solid rgba(127,127,127,.35)}
+.post-links li:last-child{border-bottom:1px solid rgba(127,127,127,.35)}
+.post-links a{color:var(--ink)}
+/* posts: back link top left; title, date and text centred on the page */
+html.pv .post .panel-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.5rem;margin-bottom:.75rem}
+html.pv .post .panel-x{grid-column:1;grid-row:1;justify-self:start}
+html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
+.post-body{margin-left:auto;margin-right:auto}
+.post-body > .post-meta{text-align:center}
+@media (max-width:720px){
+  html.pv .post .panel-head{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  html.pv .post .panel-head h3{grid-column:1;grid-row:2}
+}
+/* tl;dr box: summary on the left, a photo on the right (stacked on phones) */
+.tldr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin:0 0 2.5rem;padding:1.25rem;background:rgba(0,0,0,.06)}
+.tldr p{margin:0;font-size:1rem;line-height:1.6}
+.tldr img{display:block;width:100%;height:auto;margin:0}
+@media (max-width:560px){ .tldr{grid-template-columns:minmax(0,1fr)} }
+.post-body figure{margin:0 0 1.75rem}
+.post-body > figure img{max-width:100%;margin:0}
+.post-body figcaption{margin:.4rem 0 0;font-size:.95rem;line-height:1.5;font-style:italic}
+.post-body figure{margin:0 0 1.75rem}
+.post-body > figure img{max-width:100%;margin:0}
+.post-body figcaption{margin:.4rem 0 0;font-size:.95rem;line-height:1.5;font-style:italic}
+.post-body iframe,.post-body video{display:block;width:100%;aspect-ratio:16/9;border:0;margin:0 0 1.75rem}
 .articles.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:clamp(1rem,2vw,1.5rem)}
 .articles.four .a-t{font-size:clamp(1rem,1.5vw,1.1rem)}
 .a-t .yr{font-family:var(--font);font-weight:400;letter-spacing:0}
@@ -354,7 +388,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
   <img class="hero-strip" src="bottombanner.jpg" alt="Four sunsets over mountains, hills and a lake" decoding="async">
   <nav class="menu" aria-label="Page menu">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menuList" aria-label="Menu"><span></span><span></span><span></span></button>
-      <ul class="menu-list" id="menuList" hidden>
+      <ul class="menu-list" id="menuList" hidden="">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#news">News</a></li>
@@ -398,69 +432,219 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <a class="card rv d3" href="?p=misc" target="_blank" rel="noopener"><div class="pic"><img src="misccc.png" alt="Syl jumping in front of the sunrise and geothermal steam in Iceland" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
       </div>
       <div class="proj-panel" id="p-science" hidden="">
-        <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-    <!-- Articles: four equal cards. Titles can be edited in edit.html (or here). To make a card open
-         its article, turn its <div class="article"> into <a class="article" href="your-page.html">. -->
+        <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+    <!-- Articles: four equal cards. Each opens its post (further down, id="p-...") -->
     <div class="articles four">
-      <div class="article"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Modeling aerosols<br>(PhD work)</h4></div>
-      <div class="article"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></div>
-      <a class="article" href="walk.html"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
-      <div class="article"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></div>
+      <a class="article" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
+      <a class="article" href="?p=cloud-chamber"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></a>
+      <a class="article" href="?p=advocacy"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
+      <a class="article" href="?p=talks"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-sculpting" hidden="">
-        <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
+        <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
     <!-- Sculptures: square photo and centred title for each. Cards with press coverage open the article. -->
     <div class="articles four">
-      <div class="article"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></div>
-      <a class="article" href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
-      <a class="article" href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html" target="_blank" rel="noopener"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
-      <a class="article" href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/" target="_blank" rel="noopener"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
-      <div class="article"><div class="pic"><img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async"></div><h4 class="a-t">Snow castle <span class="yr">(2023)</span></h4></div>
-      <a class="article" href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener"><div class="pic"><img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Big Fella <span class="yr">(2022)</span></h4></a>
-      <a class="article" href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener"><div class="pic"><img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Unnamed giant <span class="yr">(2021)</span></h4></a>
-      <a class="article" href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener"><div class="pic"><img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async"></div><h4 class="a-t">1000 cranes <span class="yr">(2020)</span></h4></a>
+      <a class="article" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></a>
+      <a class="article" href="?p=buster"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
+      <a class="article" href="?p=larry"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
+      <a class="article" href="?p=ice-throne"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
+      <a class="article" href="?p=snow-castle"><div class="pic"><img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async"></div><h4 class="a-t">Snow castle <span class="yr">(2023)</span></h4></a>
+      <a class="article" href="?p=big-fella"><div class="pic"><img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Big Fella <span class="yr">(2022)</span></h4></a>
+      <a class="article" href="?p=unnamed-giant"><div class="pic"><img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Unnamed giant <span class="yr">(2021)</span></h4></a>
+      <a class="article" href="?p=cranes"><div class="pic"><img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async"></div><h4 class="a-t">1000 cranes <span class="yr">(2020)</span></h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-music" hidden="">
-        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">I play violin, and I film and edit music videos with Gretchen Koehler in the St. Lawrence River Valley.</p>
-    <div class="cards cards3">
-        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
+        <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+    <!-- Music: square photo and centred title for each -->
+    <div class="articles four">
+      <a class="article" href="?p=music-videos"><div class="pic"><img src="music_video.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
+      <a class="article" href="?p=performances"><div class="pic"><img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async"></div><h4 class="a-t">Performances</h4></a>
     </div>
-    <h3 class="sub">Koehler•Foisy films</h3>
-    <ul class="pubs">
-      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/2470669033241387/" target="_blank" rel="noopener">Viva La Vida · Coldplay</a></span><span class="ve">The Munter Trail, Potsdam, NY</span></li>
-      <li><span class="ti"><a href="https://www.facebook.com/gretchenkoehlermusic/videos/317870526092954/" target="_blank" rel="noopener">Good to Be Alive · Andy Grammer</a></span><span class="ve">Featuring the murals of Potsdam, NY</span></li>
-      <li><span class="ti"><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">All of our films</a></span><span class="ve">On the Koehler•Foisy Films page</span></li>
-    </ul>
       </div>
       <div class="proj-panel" id="p-misc" hidden="">
-        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">&larr; Syl Foisy</a></div>
-        <p class="intro">Long walks, paper airplanes and the internet.</p>
-    <h3 class="sub">Long-distance walking</h3>
-    <p style="max-width:44rem">In 2026 I walked from New York City to Washington, DC in support of science funding. <a href="walk.html">Read about the walk</a>.</p>
-    <div class="cards cards3">
-        <a class="card" href="walk.html"><div class="pic"><img src="walk_blog.jpg" alt="Syl speaking at a press conference outside the U.S. Capitol" style="object-position:62% 50%" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">NYC to DC on foot</span><span class="s">The walk, day by day</span></a>
-    </div>
-    <h3 class="sub">Creative outreach</h3>
-    <p style="max-width:44rem">My TikTok videos, mostly paper airplanes and paper crafts, have 2.4 billion views.</p>
-    <div class="cards cards3">
-        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7113236030878223659" target="_blank" rel="noopener"><div class="pic"><img src="guess.png" alt="TikTok: Guess the song" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">Guess the song</span><span class="s">86.4M views on TikTok</span></a>
-        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7278141576805715231" target="_blank" rel="noopener"><div class="pic"><img src="best_plane.png" alt="TikTok: How to make the best airplane" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make the best airplane</span><span class="s">85.3M views on TikTok</span></a>
-        <a class="card" href="https://www.tiktok.com/@syl_foisy/video/7203503563442703662" target="_blank" rel="noopener"><div class="pic"><img src="bird.png" alt="TikTok: How to make a flying paper butterfly" loading="lazy" decoding="async"></div><span class="t" style="font:500 1rem/1.35 var(--font);letter-spacing:0;color:var(--ink)">How to make a flying paper butterfly</span><span class="s">77.4M views on TikTok</span></a>
-    </div>
-    <h3 class="sub">Running</h3>
-    <!-- Click the photo to see the second one -->
+        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
+    <!-- Misc: square photo and centred title for each -->
     <div class="articles four">
-      <button type="button" class="article flip"><div class="pic"><img src="xCmakeit.png" alt="Syl and a friend after a cross country race at Williams" loading="lazy" decoding="async"><img class="b" src="xc.png" alt="Syl and a friend at the Purple Valley Classic cross country race" loading="lazy" decoding="async"></div><h4 class="a-t">Cross country at Williams</h4></button>
+      <a class="article" href="?p=scratch"><div class="pic"><img src="scratchtitle.png" alt="Syl holding a laptop showing his Scratch games" loading="lazy" decoding="async"></div><h4 class="a-t">Scratch games</h4></a>
+      <a class="article" href="?p=tiktok"><div class="pic"><img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async"></div><h4 class="a-t">TikTok</h4></a>
+      <a class="article" href="?p=endurance"><div class="pic"><img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Endurance sports</h4></a>
     </div>
-    <h3 class="sub">Find me</h3>
-    <ul class="pubs">
-      <li><span class="ti"><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></span><span class="ve">@syl_foisy · 2.4 billion views</span></li>
-      <li><span class="ti"><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></span><span class="ve">@syl-foisy.bsky.social</span></li>
-      <li><span class="ti"><a href="https://www.reddit.com/r/IAmA/comments/1tt2ogr/i_am_a_climate_scientist_walking_250_miles_in/" target="_blank" rel="noopener">Reddit AMA</a></span><span class="ve">I hosted an AMA about climate and weather science, May 2026</span></li>
-    </ul>
+      </div>
+      <!-- POSTS: one panel per post. Edit them in edit.html (Page > Post). -->
+      <div class="proj-panel post" id="p-atmospheric-modeling" data-parent="science" hidden="">
+        <div class="panel-head"><h3>Atmospheric modeling</h3><a class="panel-x" href="?p=science">← Science</a></div>
+      <div class="post-body">
+        <p class="post-meta">PhD work</p>
+        <img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-cloud-chamber" data-parent="science" hidden="">
+        <div class="panel-head"><h3>Building a cloud chamber</h3><a class="panel-x" href="?p=science">← Science</a></div>
+      <div class="post-body">
+        <img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-advocacy" data-parent="science" hidden="">
+        <div class="panel-head"><h3>Advocating for science</h3><a class="panel-x" href="?p=science">← Science</a></div>
+      <div class="post-body">
+        <img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>Links</h4>
+        <ul class="post-links">
+          <li><a href="walk.html">Walking from NYC to DC for science ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-talks" data-parent="science" hidden="">
+        <div class="panel-head"><h3>Giving talks</h3><a class="panel-x" href="?p=science">← Science</a></div>
+      <div class="post-body">
+        <img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-leaf-home" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Leaf home</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2026</p>
+        <img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-buster" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Buster</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2026</p>
+        <img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://www.columbiaspectator.com/arts-and-culture/2026/03/12/buster-the-snowman-meet-the-minds-behind-the-13-foot-tall-sculpture-that-took-campus-by-snowstorm/" target="_blank" rel="noopener">Columbia Spectator ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-larry" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Larry</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2025</p>
+        <img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://www.newyorkupstate.com/outdoors/2025/01/see-the-massive-24-foot-snowman-stopping-traffic-in-upstate-ny.html">NewYorkUpstate ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-ice-throne" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Ice throne</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2024</p>
+        <img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://williamsrecord.com/465910/features/syl-foisy-24-defrosts-ice-sculpture-tradition-for-this-years-winter-carnival-festivities/" target="_blank" rel="noopener">The Williams Record ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-snow-castle" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Snow castle</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2023</p>
+        <img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-big-fella" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Big Fella</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2022</p>
+        <img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://www.news10.com/news/the-upside-williams-college-student-creates-15-foot-snowman/" target="_blank" rel="noopener">NEWS10 ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-unnamed-giant" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Unnamed giant</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2021</p>
+        <img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://www.northcountrypublicradio.org/news/story/43222/20210217/got-big-snow-build-a-snowman" target="_blank" rel="noopener">North Country Public Radio ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-cranes" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>1000 cranes</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="post-body">
+        <p class="post-meta">2020</p>
+        <img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>In the news</h4>
+        <ul class="post-links">
+          <li><a href="https://williamsrecord.com/380692/arts/1000-paper-cranes-and-a-welding-project-one-entrys-first-days-activity/" target="_blank" rel="noopener">The Williams Record ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-music-videos" data-parent="music" hidden="">
+        <div class="panel-head"><h3>Music Videos</h3><a class="panel-x" href="?p=music">← Music</a></div>
+      <div class="post-body">
+        
+        <p>W</p>
+        <h4>Links</h4>
+        <ul class="post-links">
+          <li><a href="https://www.gretchenkoehlermusic.com/video-projects" target="_blank" rel="noopener">Koehler•Foisy Films ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-performances" data-parent="music" hidden="">
+        <div class="panel-head"><h3>Performances</h3><a class="panel-x" href="?p=music">← Music</a></div>
+      <div class="post-body">
+        <img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-scratch" data-parent="misc" hidden="">
+        <div class="panel-head"><h3>Scratch games</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+      <div class="post-body">
+        <p class="post-meta">Post written: December 18th, 2026</p>
+        <div class="tldr"><p><b>tl;dr:</b> I loved coding on Scratch as a kid, and was thrilled to create 43 games that collectively have been played over 1,000,000 times! In May 2026, I was interviewed about my experiences on Scratch by co-founder, Mitch Resnick, alongside my close friend, Gwyn Chilcoat.</p><img src="interview.png" alt="Video call with Syl, Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"></div>
+        <p><a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a> is a "drag-and-drop" block programming language built by folks at the MIT Media Lab, first launched publicly in 2007. I started making games on the platform in 2012, and fell in love with the creative outlet.</p>
+        <figure><img src="scratch.png" alt="The Scratch editor, with a few code blocks and the Scratch cat on the stage" loading="lazy" decoding="async"><figcaption>A snapshot of Scratch; you can drag and drop coding blocks to create stories, games, or whatever you want!</figcaption></figure>
+        <p>Throughout my teens, I created 43 games, which cumulatively have been played over 1,000,000 times. The longest I spent on an individual game totaled 200–300 hours, but most took around 10–20. Scratch was an extremely positive part of my childhood, and one of my first experiences on the internet!</p>
+        <figure><img src="pagescratch.png" alt="Syl's Scratch profile page, crazyweasle123, showing his featured game Align and his shared projects" loading="lazy" decoding="async"><figcaption><a href="https://scratch.mit.edu/users/crazyweasle123/" target="_blank" rel="noopener">My page</a> as of December 18th, 2026 (gosh I'm old!)</figcaption></figure>
+        <p>What I love most about Scratch is the low barrier of entry to get creative, and the bridging of worlds between art and logic. Specifically, you can draw your own "Sprites", or objects that you can program to move around visually in many ways when you run your code. If you can imagine a game, you can code it!</p>
+        <p>One fun moment in college was finding out that my friend Gwyn Chilcoat (<a href="https://scratch.mit.edu/users/helloyowuzzup/" target="_blank" rel="noopener">@helloyowuzzup</a>) and I (<a href="https://scratch.mit.edu/users/crazyweasle123/" target="_blank" rel="noopener">@crazyweasle123</a>) had been friends on Scratch growing up, having never known it. After coding in R during a paleobiology class, Scratch came up in discussion, and we were thrilled to learn that we had followed each other's projects growing up! What are the odds!!</p>
+        <p>Owing to this spectacular coincidence, Gwyn and I were interviewed by one of the founders of Scratch, Mitch Resnick, in May 2026. This was an incredible full circle moment, and it was fun to discuss how positive an impact Scratch had made in my childhood. :)</p>
+        <figure><img src="interview.png" alt="Video call with Syl, MIT Professor Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"><figcaption>Snapshot of the interview with MIT Professor Mitch Resnick, and current UC Davis PhD candidate Gwyn Chilcoat! <a href="https://www.linkedin.com/posts/mitch-resnick-172406_in-the-latest-lifelong-kindergarten-podcast-ugcPost-7470446304838533120-fB4U/" target="_blank" rel="noopener">Link to the full interview here</a>.</figcaption></figure>
+        <p>Even though I'm mostly finished coding games on Scratch, I still check my page once in a while and look back fondly. Especially in this age of AI, I think Scratch is an ever-invaluable tool for kids interested in developing their intuition for coding. :)</p>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-tiktok" data-parent="misc" hidden="">
+        <div class="panel-head"><h3>TikTok</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+      <div class="post-body">
+        <img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+        <h4>Links</h4>
+        <ul class="post-links">
+          <li><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">@syl_foisy on TikTok ↗</a></li>
+        </ul>
+      </div>
+      </div>
+      <div class="proj-panel post" id="p-endurance" data-parent="misc" hidden="">
+        <div class="panel-head"><h3>Endurance sports</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+      <div class="post-body">
+        <img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async">
+        <p>Write about this here.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -495,7 +679,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     <div class="wrap">
       <p class="note rv d1">Reach out about anything. I usually reply within a day or two. :)</p>
       <button type="button" class="btn light chat-toggle rv d1" aria-expanded="false" aria-controls="chatBody">Let's chat</button>
-      <div id="chatBody" hidden>
+      <div id="chatBody" hidden="">
       <!-- Contact form: messages are delivered to Syl's email by FormSubmit (formsubmit.co).
            The very first message sends a one-time activation email to that address. -->
       <form class="cform" id="cform" action="https://formsubmit.co/sylfoisy@gmail.com" method="POST">
@@ -503,10 +687,10 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row2">
-          <label>Name<input type="text" name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Name<input type="text" name="name" required="" autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required="" autocomplete="email"></label>
         </div>
-        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <label>Message<textarea name="message" rows="5" required=""></textarea></label>
         <div class="send"><button type="submit" class="btn light">Send</button><span class="cform-status" id="cformStatus" role="status"></span></div>
       </form>
       </div>
@@ -561,21 +745,49 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 /* Project pages: a card opens sylfoisy.com/?p=<project> in a new tab, which shows only that
    project, top to bottom. window.sfProject(key) switches the view in place (the editor uses it). */
 (function(){
+  /* each view remembers where you were scrolled, so going back lands you in the same spot */
+  var pos = {}, cur = '';
   window.sfProject = function(key){
     var p = key && document.getElementById('p-' + key);
+    pos[cur] = window.scrollY; cur = p ? key : '';
     document.querySelectorAll('.proj-panel').forEach(function(x){ x.hidden = x !== p; });
     document.documentElement.classList.toggle('pv', !!p);
-    if(p){ var h = p.querySelector('h3'); document.title = (h ? h.textContent + ' · ' : '') + 'Syl Foisy'; window.scrollTo(0, 0); }
+    if(p){ var h = p.querySelector('h3'); document.title = (h ? h.textContent + ' · ' : '') + 'Syl Foisy'; }
     else document.title = 'Syl Foisy';
+    var y = pos[cur] || 0, jump = function(){ window.scrollTo({top: y, left: 0, behavior: 'instant'}); }; jump(); requestAnimationFrame(jump);
   };
+  /* a home-page card opens its project in a new tab; its "back" link then returns to the same spot */
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('#projects > .wrap > .cards > .card'); if(!c) return;
+    try{ localStorage.setItem('sfHomeY', JSON.stringify({y: window.scrollY, t: Date.now()})); }catch(x){}
+  });
+  if(!/[?&]p=/.test(location.search) && /[?&]p=/.test(document.referrer)){
+    try{ var hy = JSON.parse(localStorage.getItem('sfHomeY') || 'null'); localStorage.removeItem('sfHomeY');
+      if(hy && Date.now() - hy.t < 6 * 3600e3){ if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var go = function(){ window.scrollTo({top: hy.y, left: 0, behavior: 'instant'}); }; go(); window.addEventListener('load', go); } }catch(x){}
+  }
   function isPublic(){ var s = document.getElementById('projects'); return !s || s.getAttribute('data-public') !== 'no'; }
   /* private: clicking a card does nothing, and ?p=... links show the home page */
   document.addEventListener('click', function(e){
     var c = e.target.closest && e.target.closest('#projects > .wrap > .cards > .card');
     if(c && !isPublic()) e.preventDefault();
   }, true);
-  var q = (location.search.match(/[?&]p=([a-z-]+)/) || [])[1];
+  var q = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1];
   if(q && isPublic()) window.sfProject(q);
+})();
+
+/* Post links: a link to ?p=<name> with no new tab (a post card, or a post's back link) switches
+   the view in place, and the browser's back button works. */
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('main a[href^="?p="]'); if(!a || a.target || e.metaKey || e.ctrlKey) return;
+    var k = a.getAttribute('href').slice(3); if(!document.getElementById('p-' + k)) return;
+    e.preventDefault(); window.sfProject(k);
+    try{ history.pushState({p:k}, '', '?p=' + k); }catch(x){}
+  });
+  window.addEventListener('popstate', function(){
+    var k = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1]; window.sfProject(k || null);
+  });
 })();
 
 /* Let's chat: the form and links open when the title is clicked, or when any Contact link is used */
@@ -729,6 +941,8 @@ document.addEventListener('click', function(e){ var b = e.target.closest && e.ta
 })();
 </script>
 <script src="site-i18n.js?v=20260919d" defer></script>
+
+
 
 
 
