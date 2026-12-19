@@ -224,6 +224,10 @@ html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
 .post-body > figure img{max-width:100%;margin:0}
 .post-body figcaption{margin:.4rem 0 0;font-size:.95rem;line-height:1.5;font-style:italic}
 .post-body iframe,.post-body video{display:block;width:100%;aspect-ratio:16/9;border:0;margin:0 0 1.75rem}
+/* Draft posts (data-draft on the post, "soon" on its card): the card is just a picture until
+   the post is ready. In edit.html, tick "This post is public" to publish one. */
+a.article.soon{cursor:default}
+a.article.soon:hover img{transform:none}
 .articles.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:clamp(1rem,2vw,1.5rem)}
 .articles.four .a-t{font-size:clamp(1rem,1.5vw,1.1rem)}
 .a-t .yr{font-family:var(--font);font-weight:400;letter-spacing:0}
@@ -252,13 +256,18 @@ a.ov-link:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-
 @media (hover:none){ .tile .ov{display:none} }
 
 /* ---------- 7. Let's chat ---------- */
-#contact{padding-bottom:0}
 .chat-grid{display:flex;flex-wrap:wrap;gap:1.25rem clamp(2rem,5vw,4rem)}
 .chat-grid .k{display:block;font-weight:700}
 .chat-toggle{margin-bottom:2.75rem}
 .chat-toggle[aria-expanded="true"]{margin-bottom:1.75rem;background:#fff}
 #chatBody{animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
 #contact .note{margin:0 0 2rem;font-size:1.125rem}
+/* Contact: one centred line, then the form when the button is clicked */
+#contact{padding:clamp(2.5rem,5vw,4.5rem) 0}
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1.75rem}
+.contact-row .chat-toggle{margin:0}
+.contact-row .updated{font-size:.85rem;color:var(--muted)}
+#chatBody .cform{margin:2rem auto .5rem}
 .cform{display:grid;gap:1rem;max-width:40rem;margin-bottom:3rem}
 .cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .cform label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem}
@@ -420,7 +429,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 
   <!-- PROJECT PAGES SWITCH: data-public="no" keeps the project pages closed to visitors (the cards
        show but don't open). Change it to data-public="yes" to publish them. -->
-  <section id="projects" class="tone-light" data-public="no">
+  <section id="projects" class="tone-light" data-public="yes">
     <div class="wrap">
       <h2 class="rv">Projects</h2>
       <!-- One card per project. Each card opens that project on its own page in a new tab
@@ -435,32 +444,32 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
     <!-- Articles: four equal cards. Each opens its post (further down, id="p-...") -->
     <div class="articles four">
-      <a class="article" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
-      <a class="article" href="?p=cloud-chamber"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></a>
-      <a class="article" href="?p=advocacy"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
-      <a class="article" href="?p=talks"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></a>
+      <a class="article soon" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
+      <a class="article soon" href="?p=cloud-chamber"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></a>
+      <a class="article soon" href="?p=advocacy"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
+      <a class="article soon" href="?p=talks"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-sculpting" hidden="">
         <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
     <!-- Sculptures: square photo and centred title for each. Cards with press coverage open the article. -->
     <div class="articles four">
-      <a class="article" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></a>
-      <a class="article" href="?p=buster"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
-      <a class="article" href="?p=larry"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
-      <a class="article" href="?p=ice-throne"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
-      <a class="article" href="?p=snow-castle"><div class="pic"><img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async"></div><h4 class="a-t">Snow castle <span class="yr">(2023)</span></h4></a>
-      <a class="article" href="?p=big-fella"><div class="pic"><img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Big Fella <span class="yr">(2022)</span></h4></a>
-      <a class="article" href="?p=unnamed-giant"><div class="pic"><img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Unnamed giant <span class="yr">(2021)</span></h4></a>
-      <a class="article" href="?p=cranes"><div class="pic"><img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async"></div><h4 class="a-t">1000 cranes <span class="yr">(2020)</span></h4></a>
+      <a class="article soon" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></a>
+      <a class="article soon" href="?p=buster"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
+      <a class="article soon" href="?p=larry"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
+      <a class="article soon" href="?p=ice-throne"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
+      <a class="article soon" href="?p=snow-castle"><div class="pic"><img src="snow_castle.jpg" alt="A snow castle wall lit from inside at night" loading="lazy" decoding="async"></div><h4 class="a-t">Snow castle <span class="yr">(2023)</span></h4></a>
+      <a class="article soon" href="?p=big-fella"><div class="pic"><img src="big_fella.jpg" alt="Big Fella, a 15-foot snowman in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Big Fella <span class="yr">(2022)</span></h4></a>
+      <a class="article soon" href="?p=unnamed-giant"><div class="pic"><img src="potsdamonelol.png" alt="A giant snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Unnamed giant <span class="yr">(2021)</span></h4></a>
+      <a class="article soon" href="?p=cranes"><div class="pic"><img src="1000cranes.jpg" alt="1,000 purple paper cranes hung from a branch on a welded frame" loading="lazy" decoding="async"></div><h4 class="a-t">1000 cranes <span class="yr">(2020)</span></h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-music" hidden="">
         <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">← Syl Foisy</a></div>
     <!-- Music: square photo and centred title for each -->
     <div class="articles four">
-      <a class="article" href="?p=music-videos"><div class="pic"><img src="music_video.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
-      <a class="article" href="?p=performances"><div class="pic"><img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async"></div><h4 class="a-t">Performances</h4></a>
+      <a class="article soon" href="?p=music-videos"><div class="pic"><img src="music_video.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
+      <a class="article soon" href="?p=performances"><div class="pic"><img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async"></div><h4 class="a-t">Performances</h4></a>
     </div>
       </div>
       <div class="proj-panel" id="p-misc" hidden="">
@@ -468,12 +477,12 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     <!-- Misc: square photo and centred title for each -->
     <div class="articles four">
       <a class="article" href="?p=scratch"><div class="pic"><img src="scratchtitle.png" alt="Syl holding a laptop showing his Scratch games" loading="lazy" decoding="async"></div><h4 class="a-t">Scratch games</h4></a>
-      <a class="article" href="?p=tiktok"><div class="pic"><img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async"></div><h4 class="a-t">TikTok</h4></a>
-      <a class="article" href="?p=endurance"><div class="pic"><img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Endurance sports</h4></a>
+      <a class="article soon" href="?p=tiktok"><div class="pic"><img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async"></div><h4 class="a-t">TikTok</h4></a>
+      <a class="article soon" href="?p=endurance"><div class="pic"><img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Endurance sports</h4></a>
     </div>
       </div>
       <!-- POSTS: one panel per post. Edit them in edit.html (Page > Post). -->
-      <div class="proj-panel post" id="p-atmospheric-modeling" data-parent="science" hidden="">
+      <div class="proj-panel post" id="p-atmospheric-modeling" data-draft="" data-parent="science" hidden="">
         <div class="panel-head"><h3>Atmospheric modeling</h3><a class="panel-x" href="?p=science">← Science</a></div>
       <div class="post-body">
         <p class="post-meta">PhD work</p>
@@ -481,14 +490,14 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-cloud-chamber" data-parent="science" hidden="">
+      <div class="proj-panel post" id="p-cloud-chamber" data-draft="" data-parent="science" hidden="">
         <div class="panel-head"><h3>Building a cloud chamber</h3><a class="panel-x" href="?p=science">← Science</a></div>
       <div class="post-body">
         <img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async">
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-advocacy" data-parent="science" hidden="">
+      <div class="proj-panel post" id="p-advocacy" data-draft="" data-parent="science" hidden="">
         <div class="panel-head"><h3>Advocating for science</h3><a class="panel-x" href="?p=science">← Science</a></div>
       <div class="post-body">
         <img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async">
@@ -499,14 +508,14 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-talks" data-parent="science" hidden="">
+      <div class="proj-panel post" id="p-talks" data-draft="" data-parent="science" hidden="">
         <div class="panel-head"><h3>Giving talks</h3><a class="panel-x" href="?p=science">← Science</a></div>
       <div class="post-body">
         <img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async">
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-leaf-home" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-leaf-home" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Leaf home</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2026</p>
@@ -514,7 +523,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-buster" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-buster" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Buster</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2026</p>
@@ -526,7 +535,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-larry" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-larry" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Larry</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2025</p>
@@ -538,7 +547,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-ice-throne" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-ice-throne" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Ice throne</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2024</p>
@@ -550,7 +559,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-snow-castle" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-snow-castle" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Snow castle</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2023</p>
@@ -558,7 +567,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-big-fella" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-big-fella" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Big Fella</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2022</p>
@@ -570,7 +579,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-unnamed-giant" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-unnamed-giant" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>Unnamed giant</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2021</p>
@@ -582,7 +591,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-cranes" data-parent="sculpting" hidden="">
+      <div class="proj-panel post" id="p-cranes" data-draft="" data-parent="sculpting" hidden="">
         <div class="panel-head"><h3>1000 cranes</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
         <p class="post-meta">2020</p>
@@ -594,7 +603,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-music-videos" data-parent="music" hidden="">
+      <div class="proj-panel post" id="p-music-videos" data-draft="" data-parent="music" hidden="">
         <div class="panel-head"><h3>Music Videos</h3><a class="panel-x" href="?p=music">← Music</a></div>
       <div class="post-body">
         
@@ -605,7 +614,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-performances" data-parent="music" hidden="">
+      <div class="proj-panel post" id="p-performances" data-draft="" data-parent="music" hidden="">
         <div class="panel-head"><h3>Performances</h3><a class="panel-x" href="?p=music">← Music</a></div>
       <div class="post-body">
         <img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async">
@@ -628,7 +637,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>Even though I'm mostly finished coding games on Scratch, I still check my page once in a while and look back fondly. Especially in this age of AI, I think Scratch is an ever-invaluable tool for kids interested in developing their intuition for coding. :)</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-tiktok" data-parent="misc" hidden="">
+      <div class="proj-panel post" id="p-tiktok" data-draft="" data-parent="misc" hidden="">
         <div class="panel-head"><h3>TikTok</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
       <div class="post-body">
         <img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async">
@@ -639,7 +648,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-endurance" data-parent="misc" hidden="">
+      <div class="proj-panel post" id="p-endurance" data-draft="" data-parent="misc" hidden="">
         <div class="panel-head"><h3>Endurance sports</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
       <div class="post-body">
         <img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async">
@@ -677,8 +686,16 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 
   <section id="contact" class="tone-light">
     <div class="wrap">
-      <p class="note rv d1">Reach out about anything. I usually reply within a day or two. :)</p>
-      <button type="button" class="btn light chat-toggle rv d1" aria-expanded="false" aria-controls="chatBody">Let's chat</button>
+      <!-- One line: the Contact button (opens the form below) and the links -->
+      <div class="contact-row">
+        <button type="button" class="btn light chat-toggle" aria-expanded="false" aria-controls="chatBody">Contact</button>
+        <a href="https://scholar.google.com/citations?user=y4Nk1cAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/syl-foisy-955b1b311/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">CV</a>
+        <span class="updated">Last updated December 2026</span>
+      </div>
       <div id="chatBody" hidden="">
       <!-- Contact form: messages are delivered to Syl's email by FormSubmit (formsubmit.co).
            The very first message sends a one-time activation email to that address. -->
@@ -694,17 +711,6 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <div class="send"><button type="submit" class="btn light">Send</button><span class="cform-status" id="cformStatus" role="status"></span></div>
       </form>
       </div>
-      <div class="chat-grid">
-        <div><span class="k">Research</span><a href="https://scholar.google.com/citations?user=y4Nk1cAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
-        <div><span class="k">Work</span><a href="https://www.linkedin.com/in/syl-foisy-955b1b311/" target="_blank" rel="noopener">LinkedIn</a></div>
-        <div><span class="k">Videos</span><a href="https://www.tiktok.com/@syl_foisy" target="_blank" rel="noopener">TikTok</a></div>
-        <div><span class="k">Social</span><a href="https://bsky.app/profile/syl-foisy.bsky.social" target="_blank" rel="noopener">Bluesky</a></div>
-        <div><span class="k">CV</span><a href="https://wesitefoisy1.b-cdn.net/Foisy_CV_long.pdf" target="_blank" rel="noopener">Download</a></div>
-      </div>
-      <footer>
-        <span>Syl Foisy</span>
-        <span>Last updated December 2026</span>
-      </footer>
     </div>
   </section>
 
@@ -773,7 +779,8 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     if(c && !isPublic()) e.preventDefault();
   }, true);
   var q = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1];
-  if(q && isPublic()) window.sfProject(q);
+  var qp = q && document.getElementById('p-' + q);
+  if(qp && isPublic() && !qp.hasAttribute('data-draft')) window.sfProject(q);
 })();
 
 /* Post links: a link to ?p=<name> with no new tab (a post card, or a post's back link) switches
@@ -781,8 +788,8 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
 (function(){
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('main a[href^="?p="]'); if(!a || a.target || e.metaKey || e.ctrlKey) return;
-    var k = a.getAttribute('href').slice(3); if(!document.getElementById('p-' + k)) return;
-    e.preventDefault(); window.sfProject(k);
+    var k = a.getAttribute('href').slice(3), pp = document.getElementById('p-' + k); if(!pp) return;
+    e.preventDefault(); if(pp.hasAttribute('data-draft')) return; window.sfProject(k);
     try{ history.pushState({p:k}, '', '?p=' + k); }catch(x){}
   });
   window.addEventListener('popstate', function(){
