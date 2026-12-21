@@ -219,6 +219,7 @@ html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
 .tldr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin:0 0 2.5rem;padding:1.25rem;background:rgba(0,0,0,.06)}
 .tldr p{margin:0;font-size:1rem;line-height:1.6}
 .tldr img{display:block;width:100%;height:auto;margin:0}
+.tldr video{display:block;width:100%;height:auto;margin:0;aspect-ratio:auto}
 @media (max-width:560px){ .tldr{grid-template-columns:minmax(0,1fr)} }
 .post-body figure{margin:0 0 1.75rem}
 .post-body > figure img{max-width:100%;margin:0}
@@ -451,13 +452,13 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <a class="card rv" href="?p=science"><div class="pic"><img src="scinece2.png" alt="Syl in a NASA T-shirt pointing up at the PACE satellite" loading="lazy" decoding="async"></div><span class="t">Science</span></a>
         <a class="card rv d1" href="?p=sculpting"><div class="pic"><img src="sculpting.png" alt="Syl next to a giant snowman" loading="lazy" decoding="async"></div><span class="t">Sculpting</span></a>
         <a class="card rv d2" href="?p=music"><div class="pic"><img src="music.png" alt="Syl holding a violin" loading="lazy" decoding="async"></div><span class="t">Music</span></a>
-        <a class="card rv d3" href="?p=misc"><div class="pic"><img src="misccc.png" alt="Syl jumping in front of the sunrise and geothermal steam in Iceland" loading="lazy" decoding="async"></div><span class="t">Misc</span></a>
+        <a class="card rv d3" href="?p=misc"><div class="pic"><img src="misccc.png" alt="Syl jumping in front of the sunrise and geothermal steam in Iceland" loading="lazy" decoding="async"></div><span class="t">Misc.</span></a>
       </div>
       <div class="proj-panel" id="p-science" hidden="">
         <div class="panel-head"><h3>Science</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Articles: four equal cards. Each opens its post (further down, id="p-...") -->
     <div class="articles four">
-      <a class="article soon" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
+      <a class="article" href="?p=atmospheric-modeling"><div class="pic"><img src="modelaerosol.png" alt="Syl thinking at a laptop covered in science stickers" loading="lazy" decoding="async"></div><h4 class="a-t">Atmospheric modeling<br>(PhD work)</h4></a>
       <a class="article soon" href="?p=cloud-chamber"><div class="pic"><img src="syl_cloud.png" alt="Syl in the lab next to the cloud chamber and droplet images" loading="lazy" decoding="async"></div><h4 class="a-t">Building a cloud chamber</h4></a>
       <a class="article soon" href="?p=advocacy"><div class="pic"><img src="NYC-DCwalkimage.png" alt="Syl speaking at a press conference outside the U.S. Capitol" loading="lazy" decoding="async"></div><h4 class="a-t">Advocating for science</h4></a>
       <a class="article soon" href="?p=talks"><div class="pic"><img src="syl_talkagu.png" alt="Syl giving a talk at the AGU Annual Meeting" loading="lazy" decoding="async"></div><h4 class="a-t">Giving talks</h4></a>
@@ -486,7 +487,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
       </div>
       <div class="proj-panel" id="p-misc" hidden="">
-        <div class="panel-head"><h3>Misc</h3><a class="panel-x" href="./">← Back</a></div>
+        <div class="panel-head"><h3>Misc.</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Misc: square photo and centred title for each -->
     <div class="articles four">
       <a class="article" href="?p=scratch"><div class="pic"><img src="scratchtitle.png" alt="Syl holding a laptop showing his Scratch games" loading="lazy" decoding="async"></div><h4 class="a-t">Scratch games</h4></a>
@@ -495,10 +496,11 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     </div>
       </div>
       <!-- POSTS: one panel per post. Edit them in edit.html (Page > Post). -->
-      <div class="proj-panel post" id="p-atmospheric-modeling" data-draft="" data-parent="science" hidden="">
+      <div class="proj-panel post" id="p-atmospheric-modeling" data-parent="science" hidden="">
         <div class="panel-head"><h3>Atmospheric modeling</h3><a class="panel-x" href="?p=science">← Science</a></div>
       <div class="post-body">
         <p class="post-meta">PhD work</p>
+        <div class="tldr"><p><b>tl;dr:</b> I study what the atmosphere is made of, using observations from NASA's cutting-edge PACE mission, plus supercomputer simulations. I've always loved the weather, so it's extra special to study atmospheric processes in grad school!</p><video src="new_aerosol.mp4" muted loop playsinline preload="none" data-auto="" aria-label="Animation of aerosols in ModelE"></video></div>
         <p>I started my PhD at NASA GISS and Columbia University in fall 2024, with a background fascinating for the weather and climate. I have always loved tracking and experiencing a good thunderstorm, snowstorm, or any other atmospheric phenomena, so it was super exciting to have an opportunity to study these things in grad school!</p>
         <figure class="half"><img src="snowplay.png" alt="Young Syl knee-deep in snow, yelling with excitement next to a buried car" loading="lazy" decoding="async"><figcaption>Me very excited about a snowstorm in the St. Lawrence Valley in upstate NY in the early 2010s. :)</figcaption></figure>
         <p>My PhD work so far has been focused on the PACE satellite, launched February 8th, 2024, which has three instruments designed to observe the Earth's oceans, land and atmosphere. Of these three instruments, two are "polarimeters" meaning they are essentially really fancy cameras that observe not only the intensity of light, but also the directions in which it wiggles-- which provides more clues than typical satellites about what types of matter the atmosphere is made of.&nbsp;</p>
@@ -515,7 +517,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>In other words, the clouds in our atmosphere -- and relatedly any snowflake, raindrop, hailstone, etc. that falls from them -- owe (nearly) all of their creation (at least above ~-40°F) to the prescence of aerosols!</p>
         <figure><img src="cloudphtooyay.jpg" alt="A sky full of small puffy altocumulus clouds" loading="lazy" decoding="async"><figcaption>Image I took of the sky while at Lamont-Doherty Earth Observatory, where I've spent a lot of time during my PhD. Likely a mixture of ammonium, sulfate, nitrate and organic aerosol helped create these clouds!</figcaption></figure>
         <p>Anyways, going back to the importance of SPEXone -- and the PACE satellite more generally -- we can use these incredible datasets provided by the special cameras to better learn how aerosols specifically impact our weather and climate. That's essentially what my PhD work has been focused on -- how do aerosols interact with climate, and moreover -- do aerosols inferred by SPEXone align with our representations of aerosols in NASA modeling efforts? Specifically, I'm quite interested in the represenation of aerosols -- and how certain ones become cloud droplets -- in NASA GISS ModelE -- a climate model used to predict Earth's future under many different human emitted pollution scenarios. Here's a fun animation I made from a hind-casted simulation I ran for the first week in April 2024, using ModelE.</p>
-        <figure><video class="fig-media" src="new_aerosol.mp4" muted loop playsinline preload="metadata" aria-label="Animation of aerosols in ModelE"></video><figcaption>Animation of aerosols in ModelE for the first week of April, 2024. Each color represents a different aerosol type in relative column dominance (see legend at bottom). Fascinating patterns emerge in the microscopic world we rarely think about in day to day!</figcaption></figure>
+        <figure><video class="fig-media" src="new_aerosol.mp4" muted loop playsinline preload="none" aria-label="Animation of aerosols in ModelE"></video><figcaption>Animation of aerosols in ModelE for the first week of April, 2024. Each color represents a different aerosol type in relative column dominance (see legend at bottom). Fascinating patterns emerge in the microscopic world we rarely think about in day to day!</figcaption></figure>
         <p>So essentially, that's the pitch for my PhD work! I am trying to learn as much as I can about how aerosols impact the Earth's climate and weather, using brand new datasets from the PACE satellite, and representative NASA modeling. :)</p>
       </div>
       </div>
@@ -651,10 +653,10 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       </div>
       </div>
       <div class="proj-panel post" id="p-scratch" data-parent="misc" hidden="">
-        <div class="panel-head"><h3>Scratch games</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+        <div class="panel-head"><h3>Scratch games</h3><a class="panel-x" href="?p=misc">← Misc.</a></div>
       <div class="post-body">
         <p class="post-meta">Post written: December 18th, 2026</p>
-        <div class="tldr"><p><b>tl;dr:</b> I loved coding on Scratch as a kid, and was thrilled to create 43 games that collectively have been played over 1,000,000 times! In May 2026, I was interviewed about my experiences on Scratch by co-founder, Mitch Resnick, alongside my close friend, Gwyn Chilcoat.</p><img src="podcastnew.png" alt="Video call with Syl, Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"></div>
+        <div class="tldr"><p><b>tl;dr:</b> I loved coding on Scratch as a kid, and was thrilled to create 43 games that collectively have been played over 1,000,000 times! In May 2026, I was interviewed about my experiences on Scratch by co-founder, Mitch Resnick, alongside my close friend, Gwyn Chilcoat.</p><img src="scratch-neww.png" alt="Video call with Syl, Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"></div>
         <p><a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a> is a "drag-and-drop" block programming language built by folks at the MIT Media Lab, first launched publicly in 2007. I started making games on the platform in 2012, and fell in love with the creative outlet.</p>
         <figure><img src="scratch.png" alt="The Scratch editor, with a few code blocks and the Scratch cat on the stage" loading="lazy" decoding="async"><figcaption>A snapshot of Scratch; you can drag and drop coding blocks to create stories, games, or whatever you want!</figcaption></figure>
         <p>Throughout my teens, I created 43 games, which cumulatively have been played over 1,000,000 times. The longest I spent on an individual game totaled 200–300 hours, but most took around 10–20. Scratch was an extremely positive part of my childhood, and one of my first experiences on the internet!</p>
@@ -662,12 +664,12 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>What I love most about Scratch is the low barrier of entry to get creative, and the bridging of worlds between art and logic. Specifically, you can draw your own "Sprites", or objects that you can program to move around visually in many ways when you run your code. If you can imagine a game, you can code it!</p>
         <p>One fun moment in college was finding out that my friend Gwyn Chilcoat (<a href="https://scratch.mit.edu/users/helloyowuzzup/" target="_blank" rel="noopener">@helloyowuzzup</a>) and I (<a href="https://scratch.mit.edu/users/crazyweasle123/" target="_blank" rel="noopener">@crazyweasle123</a>) had been friends on Scratch growing up, having never known it. After coding in R during a paleobiology class, Scratch came up in discussion, and we were thrilled to learn that we had followed each other's projects growing up! What are the odds!!</p>
         <p>Owing to this spectacular coincidence, Gwyn and I were interviewed by one of the founders of Scratch, Mitch Resnick, in May 2026. This was an incredible full circle moment, and it was fun to discuss how positive an impact Scratch had made in my childhood. :)</p>
-        <figure><img src="podcastnew.png" alt="Video call with Syl, MIT Professor Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"><figcaption>Snapshot of the interview with MIT Professor Mitch Resnick, and current UC Davis PhD candidate Gwyn Chilcoat! <a href="https://www.linkedin.com/posts/mitch-resnick-172406_in-the-latest-lifelong-kindergarten-podcast-ugcPost-7470446304838533120-fB4U/" target="_blank" rel="noopener">Link to the full interview here</a>.</figcaption></figure>
+        <figure><img src="scratch-neww.png" alt="Video call with Syl, MIT Professor Mitch Resnick and Gwyn Chilcoat" loading="lazy" decoding="async"><figcaption>Snapshot of the interview with MIT Professor Mitch Resnick, and current UC Davis PhD candidate Gwyn Chilcoat! <a href="https://www.linkedin.com/posts/mitch-resnick-172406_in-the-latest-lifelong-kindergarten-podcast-ugcPost-7470446304838533120-fB4U/" target="_blank" rel="noopener">Link to the full interview here</a>.</figcaption></figure>
         <p>Even though I'm mostly finished coding games on Scratch, I still check my page once in a while and look back fondly. Especially in this age of AI, I think Scratch is an ever-invaluable tool for kids interested in developing their intuition for coding. :)</p>
       </div>
       </div>
       <div class="proj-panel post" id="p-tiktok" data-draft="" data-parent="misc" hidden="">
-        <div class="panel-head"><h3>TikTok</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+        <div class="panel-head"><h3>TikTok</h3><a class="panel-x" href="?p=misc">← Misc.</a></div>
       <div class="post-body">
         <img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async">
         <p>Write about this here.</p>
@@ -678,7 +680,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
       </div>
       </div>
       <div class="proj-panel post" id="p-endurance" data-draft="" data-parent="misc" hidden="">
-        <div class="panel-head"><h3>Endurance sports</h3><a class="panel-x" href="?p=misc">← Misc</a></div>
+        <div class="panel-head"><h3>Endurance sports</h3><a class="panel-x" href="?p=misc">← Misc.</a></div>
       <div class="post-body">
         <img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async">
         <p>Write about this here.</p>
@@ -845,6 +847,15 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     if(e.target.closest('a[href="#contact"]')) set(true);
   });
   if(location.hash === '#contact') set(true);
+})();
+
+/* Videos marked data-auto (e.g. in a tl;dr box) load and play only while on screen */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v = e.target; if(e.isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){ v.controls = true; }); } else v.pause(); });
+  }, {threshold:.25});
+  document.querySelectorAll('video[data-auto]').forEach(function(v){ io.observe(v); });
 })();
 
 /* Aerosol animation plays only while on screen; reduced-motion users get controls */
