@@ -9,6 +9,8 @@
 
 
 
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edit · Syl Foisy</title>
 <meta name="description" content="Syl Foisy, PhD Candidate in Atmospheric Science at NASA GISS / Columbia University.">
@@ -216,6 +218,9 @@ html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
   html.pv .post .panel-head{grid-template-columns:minmax(0,1fr);gap:1.75rem}
   html.pv .post .panel-head h3{grid-column:1;grid-row:2}
 }
+/* quick facts under a post's date: Location / Date / Duration */
+.post-body > .post-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 2.5rem;margin:-1rem 0 2.5rem;padding:1rem 0;list-style:none;border-top:1px solid rgba(127,127,127,.35);border-bottom:1px solid rgba(127,127,127,.35);text-align:center;font-size:1rem}
+.post-facts b{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 /* tl;dr box: summary on the left, a photo on the right (stacked on phones) */
 .tldr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin:0 0 2.5rem;padding:1.25rem;background:rgba(0,0,0,.06)}
 .tldr p{margin:0;font-size:1rem;line-height:1.6}
@@ -469,7 +474,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <div class="panel-head"><h3>Sculpting</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Sculptures: square photo and centred title for each. Cards with press coverage open the article. -->
     <div class="articles four">
-      <a class="article soon" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf home <span class="yr">(2026)</span></h4></a>
+      <a class="article" href="?p=leaf-home"><div class="pic"><img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Leaf shelter <span class="yr">(2026)</span></h4></a>
       <a class="article soon" href="?p=buster"><div class="pic"><img src="busterrrr.png" alt="Buster the snowman on Columbia’s campus" loading="lazy" decoding="async"></div><h4 class="a-t">Buster <span class="yr">(2026)</span></h4></a>
       <a class="article soon" href="?p=larry"><div class="pic"><img src="larryyay.png" alt="Larry, a 24-foot snowman in Potsdam, NY" loading="lazy" decoding="async"></div><h4 class="a-t">Larry <span class="yr">(2025)</span></h4></a>
       <a class="article soon" href="?p=ice-throne"><div class="pic"><img src="ice_throne.jpg" alt="An ice throne lit up at night in Williamstown, MA" loading="lazy" decoding="async"></div><h4 class="a-t">Ice throne <span class="yr">(2024)</span></h4></a>
@@ -505,7 +510,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>I started my PhD at NASA GISS and Columbia University in fall 2024, with a background fascinating for the weather and climate. I have always loved tracking and experiencing a good thunderstorm, snowstorm, or any other atmospheric phenomena, so it was super exciting to have an opportunity to study these things in grad school!</p>
         <figure class="half"><img src="snowplay.png" alt="Young Syl knee-deep in snow, yelling with excitement next to a buried car" loading="lazy" decoding="async"><figcaption>Me very excited about a snowstorm in the St. Lawrence Valley in upstate NY in the early 2010s. :)</figcaption></figure>
         <p>My PhD work so far has been focused on the PACE satellite, launched February 8th, 2024, which has three instruments designed to observe the Earth's oceans, land and atmosphere. Of these three instruments, two are "polarimeters" meaning they are essentially really fancy cameras that observe not only the intensity of light, but also the directions in which it wiggles-- which provides more clues than typical satellites about what types of matter the atmosphere is made of.&nbsp;</p>
-        <figure><iframe src="https://www.youtube.com/embed/MCDTt9lQ3Ho?start=151" title="NASA PACE mission video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></figure>
+        <figure><iframe src="https://www.youtube.com/embed/MCDTt9lQ3Ho?start=151" title="NASA PACE mission video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" loading="lazy"></iframe></figure>
         <p>In my first two years of the PhD, my work has primarily been on interpreting atmospheric composition data inferred through SPEXone observations, one of the two polarimeters onboard PACE. SPEXone is toaster sized, and moving around the atmosphere at roughly 17,000 mph at any given time... looking down and observing the Earth at around 420 miles up.&nbsp;</p>
         <figure><img src="SPEXone-1_image.png" alt="The SPEXone instrument during assembly" loading="lazy" decoding="async"><figcaption>SPEXone during assembly in the Netherlands. Image credit: <a href="https://airbusdefenceandspacenetherlands.nl/project/spexone/" target="_blank" rel="noopener">Airbus</a></figcaption></figure>
         <p>SPEXone is truly remarkable, and was put in space through a collaboration between NASA and the Netherlands Space Agency (SRON), but before I can explain my PhD work with it I need to provide more context about what the atmosphere is even made of in the first place.&nbsp;Here's a quick crash course!</p>
@@ -518,7 +523,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>In other words, the clouds in our atmosphere -- and relatedly any snowflake, raindrop, hailstone, etc. that falls from them -- owe (nearly) all of their creation (at least above ~-40°F) to the prescence of aerosols!</p>
         <figure><img src="cloudphtooyay.jpg" alt="A sky full of small puffy altocumulus clouds" loading="lazy" decoding="async"><figcaption>Image I took of the sky while at Lamont-Doherty Earth Observatory, where I've spent a lot of time during my PhD. Likely a mixture of ammonium, sulfate, nitrate and organic aerosol helped create these clouds!</figcaption></figure>
         <p>Anyways, going back to the importance of SPEXone -- and the PACE satellite more generally -- we can use these incredible datasets provided by the special cameras to better learn how aerosols specifically impact our weather and climate. That's essentially what my PhD work has been focused on -- how do aerosols interact with climate, and moreover -- do aerosols inferred by SPEXone align with our representations of aerosols in NASA modeling efforts? Specifically, I'm quite interested in the represenation of aerosols -- and how certain ones become cloud droplets -- in NASA GISS ModelE -- a climate model used to predict Earth's future under many different human emitted pollution scenarios. Here's a fun animation I made from a hind-casted simulation I ran for the first week in April 2024, using ModelE.</p>
-        <figure><video src="new_aerosol.mp4" poster="atmos_snapshot.png" controls muted loop playsinline preload="none" aria-label="Animation of aerosols in ModelE"></video><figcaption>Animation of aerosols in ModelE for the first week of April, 2024. Each color represents a different aerosol type in relative column dominance (see legend at bottom). Fascinating patterns emerge in the microscopic world we rarely think about in day to day!</figcaption></figure>
+        <figure><video src="new_aerosol.mp4" poster="atmos_snapshot.png" controls="" muted="" loop="" playsinline="" preload="none" aria-label="Animation of aerosols in ModelE"></video><figcaption>Animation of aerosols in ModelE for the first week of April, 2024. Each color represents a different aerosol type in relative column dominance (see legend at bottom). Fascinating patterns emerge in the microscopic world we rarely think about in day to day!</figcaption></figure>
         <p>So essentially, that's the pitch for my PhD work! I am trying to learn as much as I can about how aerosols impact the Earth's climate and weather, using brand new datasets from the PACE satellite, and representative NASA modeling. :)</p>
       </div>
       </div>
@@ -547,12 +552,20 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <p>Write about this here.</p>
       </div>
       </div>
-      <div class="proj-panel post" id="p-leaf-home" data-draft="" data-parent="sculpting" hidden="">
-        <div class="panel-head"><h3>Leaf home</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
+      <div class="proj-panel post" id="p-leaf-home" data-parent="sculpting" hidden="">
+        <div class="panel-head"><h3>Leaf shelter</h3><a class="panel-x" href="?p=sculpting">← Sculpting</a></div>
       <div class="post-body">
-        <p class="post-meta">2026</p>
-        <img src="leaffort.png" alt="A shelter built from branches and leaves in the woods" loading="lazy" decoding="async">
-        <p>Write about this here.</p>
+        <p class="post-meta">Post written: December 21st, 2026</p>
+        <ul class="post-facts"><li><b>Location</b>Cooks Falls, NY</li><li><b>Date</b>November 28th</li><li><b>Duration</b>7 hours (11 AM to 6 PM)</li></ul>
+        <p>This was a spur of the moment build inspired by a multi-month stretch of being in Manhattan, near parks that aren't really meant for building structures in.&nbsp;Post Thanksgiving feast in upstate, NY, I was well fueled by chess pie and turkey, and was curious about what kind of shelter I could build given the materials on the land! So, I got to piling up dead sticks...</p>
+        <figure><video src="timelapse_hut.mp4" controls="" muted="" playsinline="" preload="metadata" aria-label="Timelapse of building the leaf shelter"></video></figure>
+        <p>After I created the tower of sticks, I was wondering how I might create some sort of impermeable roof, which is when I noticed the abundance of leaves and dead grass. Shockingly, perhaps owing to their wetness, the leaves worked super well, so before I knew it I was trying to cover the whole structure.</p>
+        <figure><img src="progress_hut.jpg" alt="The cone of stacked sticks, partly covered in leaves and dry grass" loading="lazy" decoding="async"></figure>
+        <p>With the help of a few more chess pie breaks, I finished the structure, and had an incredibly fun time overall. I've noticed the massive niche on Youtube of building survival shelters, and I think it speaks to the human-desire to problem solve for survival purposes. Many folks in cities are far removed from this type of situation (such as myself), but I would posit it is definitely still a part of our wiring-- and therefore we desire it.</p>
+        <figure><img src="finished_hut.jpg" alt="The finished shelter, fully covered in fallen leaves, in a sunny forest" loading="lazy" decoding="async"></figure>
+        <p>Additionally, this project made me think a lot about indigenous folks who built their homes in the same region in the Catskills. While today materials are imported from all around the world to build homes, before, you would use what you had available locally-- in that exact valley you were living in. I think there's certainly something special about having a connection between the land your home is on and the materials your home came from, similarly to the importance of where the food you eat comes from. This isn't super profound, but rather something I hadn't thought about much before building this structure.</p>
+        <figure><img src="inside_hut.png" alt="Looking out of the shelter through its doorway, light coming through the stick walls" loading="lazy" decoding="async"></figure>
+        <p>As this structure building was mere recreation for me, I would be remiss to not recognize the hardship that the indigenous folks who lived on this land -- and who made similar homes -- have faced. As such, I&nbsp;acknowledge this as built on the shared traditional territory of Haudenosaunee and Munsee Lenape folks, and express my gratitude to the land of the region for all it has provided, and continues to provide.</p>
       </div>
       </div>
       <div class="proj-panel post" id="p-buster" data-draft="" data-parent="sculpting" hidden="">
@@ -995,6 +1008,8 @@ document.addEventListener('click', function(e){ var b = e.target.closest && e.ta
 })();
 </script>
 <!--I18N-->
+
+
 
 
 
