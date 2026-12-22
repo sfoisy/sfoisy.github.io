@@ -11,6 +11,8 @@
 
 
 
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edit · Syl Foisy</title>
 <meta name="description" content="Syl Foisy, PhD Candidate in Atmospheric Science at NASA GISS / Columbia University.">
@@ -235,6 +237,11 @@ html.pv .post .panel-head h3{grid-column:2;grid-row:1;text-align:center}
 .post-body figcaption{margin:.4rem 0 0;font-size:.95rem;line-height:1.5;font-style:italic}
 .post-body iframe,.post-body video{display:block;width:100%;aspect-ratio:16/9;border:0;margin:0 0 1.75rem}
 .post-body figure iframe,.post-body figure video{margin:0}
+/* every photo in a post is at most ~30rem tall (tall photos shrink and centre) */
+/* a photo's caption lines up with the photo itself, even when the photo is narrower than the column */
+.post-body > figure:has(> img):not(.half):not(.p70){display:table;margin-left:auto;margin-right:auto}
+.post-body > figure:has(> img):not(.half):not(.p70) figcaption{display:table-caption;caption-side:bottom}
+.post-body > img,.post-body > figure img{max-height:30rem;width:auto;max-width:100%;margin-left:auto;margin-right:auto}
 /* a half-size photo, centred with its caption */
 .post-body > figure.half img{width:50%;margin:0 auto}
 .post-body figure.half figcaption{text-align:center}
@@ -488,7 +495,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         <div class="panel-head"><h3>Music</h3><a class="panel-x" href="./">← Back</a></div>
     <!-- Music: square photo and centred title for each -->
     <div class="articles four">
-      <a class="article soon" href="?p=music-videos"><div class="pic"><img src="music_video.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
+      <a class="article soon" href="?p=music-videos"><div class="pic"><img src="music.png" alt="Syl playing violin in a snowy forest" loading="lazy" decoding="async"></div><h4 class="a-t">Music Videos</h4></a>
       <a class="article soon" href="?p=performances"><div class="pic"><img src="performance.png" alt="Syl performing violin on stage beside a grand piano" loading="lazy" decoding="async"></div><h4 class="a-t">Performances</h4></a>
     </div>
       </div>
@@ -498,7 +505,7 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
     <div class="articles four">
       <a class="article" href="?p=scratch"><div class="pic"><img src="scratchtitle.png" alt="Syl holding a laptop showing his Scratch games" loading="lazy" decoding="async"></div><h4 class="a-t">Scratch games</h4></a>
       <a class="article soon" href="?p=tiktok"><div class="pic"><img src="tiktokkk.png" alt="Syl throwing a paper airplane down a hallway" loading="lazy" decoding="async"></div><h4 class="a-t">TikTok</h4></a>
-      <a class="article soon" href="?p=endurance"><div class="pic"><img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async"></div><h4 class="a-t">Endurance sports</h4></a>
+      <a class="article" href="?p=endurance"><div class="pic"><img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async"></div><h4 class="a-t">College Running</h4></a>
     </div>
       </div>
       <!-- POSTS: one panel per post. Edit them in edit.html (Page > Post). -->
@@ -694,11 +701,25 @@ dialog img{max-height:68vh;max-height:68svh;width:auto;margin:0 auto;border-radi
         </ul>
       </div>
       </div>
-      <div class="proj-panel post" id="p-endurance" data-draft="" data-parent="misc" hidden="">
-        <div class="panel-head"><h3>Endurance sports</h3><a class="panel-x" href="?p=misc">← Misc.</a></div>
+      <div class="proj-panel post" id="p-endurance" data-parent="misc" hidden="">
+        <div class="panel-head"><h3>College Running</h3><a class="panel-x" href="?p=misc">← Misc.</a></div>
       <div class="post-body">
-        <img src="runninnn.png" alt="Syl running a cross country race through the woods" loading="lazy" decoding="async">
-        <p>Write about this here.</p>
+        <p class="post-meta">Post written: December 22nd, 2026</p>
+        <div class="tldr"><p><b>tl;dr:</b> Running as fast as I could was a major goal in college for me, and I was stoked to lower my 5k PR to 15:51! I document here some of the key aspects of that quest, both unexpected and expected. :)</p><img src="running_fast.png" alt="Syl and a friend after a cross country race at Williams" loading="lazy" decoding="async"></div>
+        <p>One of my side projects in college was getting as fast as I could at running, with my somewhat limited training background from high school. I had always loved playing long pickup basketball games, playing tag, or even baseball running drills, but I didn't really take training seriously until my senior year in high school when the pandemic hit. In that year, I ran a full season of cross country, and one or two track meets pre-COVID shutdown, and had an absolute blast.</p>
+        <figure><img src="highschool_run.jpg" alt="Syl and Skye Crocker in Potsdam jerseys at the NYSPHSAA cross country championships" loading="lazy" decoding="async"><figcaption>Me next to North Country legend Skye Crocker.</figcaption></figure>
+        <p>When I arrived at Williams in fall '20, I learned of a recently implemented a 5k cutoff time for tryouts which I was nearly a minute slower than (16:30; 5:19 mile pace), and also that the team wasn't taking any walk-ons due to COVID. I was pretty bummed, but in response I&nbsp;spent my first year of college working on training to one day be able to run on the team. It had always been a goal of mine to play a sport in college, and since the campus experience was still very impacted by COVID and social distancing, running proved to be a wonderful social outlet!</p>
+        <p>Almost immediately, I met some of my closest friends through running, including now marathon Olympic-trial-qualifier <a href="https://vnews.com/2026/12/13/dartmouth-graduate-student-qualifies-for-2028-olympic-trials/" target="_blank" rel="noopener">Jacob Lehmann Duke</a>, and fellow northern New York native Cooper Stuntz. Throughout my first year at Williams, we got up to all sorts of training nonsense, with some highlights including a half-marathon-in-my-dorm-room, and a 43 mile walk together with another friend Max Enis. It was an exciting time, and I eventually ramped up my weekly mileage to around 50, while incorporating speed work through the extremely generous coaching and pacing of Jacob and Cooper.</p>
+        <figure><img src="hiking_friends.png" alt="Four friends in masks on a fall hike overlooking a valley" loading="lazy" decoding="async"><figcaption>From left, Jacob, Cooper, Max and myself during our 43 mile day hike in college!</figcaption></figure>
+        <p>Along came fall 2027 in no time, and following a summer where I ramped up my weekly mileage to 80, while squeezing in some adventures such as joining the first week of Jacob's <a href="https://jldpct.wordpress.com/" target="_blank" rel="noopener">Pacific Crest Trail adventure</a>, it was time for the team tryouts. I was extremely nervous, but I squeaked onto the time by running a 16:53 5k -- slightly lower than the cutoff time -- but combined with the mileage I had ran over the summer it was enough to convince the coaches to give me a shot! Let's go!!</p>
+        <figure><img src="nescac_photo.png" alt="The Williams men's cross country team holding a 2021 NESCAC Champions banner" loading="lazy" decoding="async"><figcaption>NESCAC Championships in fall 2021!</figcaption></figure>
+        <p>Throughout cross country, winter and spring track of sophomore year, I was fortunate enough to represent Williams in the NESCAC championships at Trinity College in&nbsp;Manchester, Connecticut, and also to drop my 5k PR to 15:51 (5:06 per mile!) by the end of the spring track season. That marked a 3 minute 39 second PR from my first 5k in high school roughly 2.5 years earlier, which I was very pleased with!!</p>
+        <figure><img src="5k_pr.png" alt="Syl racing on the track at Williams" loading="lazy" decoding="async"><figcaption>Me during my 15:51 5k PR, in Williamstown, MA! Shout-out my Mom for the photo.</figcaption></figure>
+        <p>Heading into summer 2022, I was stoked to keep training as hard as possible, but unfortunately my body had other plans. After taking a week off of running after spring track ended, I was treated to some persistent hip pain (bilateral arthritis :D) that plagued the rest of my college running attempts.&nbsp;I pieced together enough training that summer to run one college cross country race in 2023, but unfortunately that would be the last race for me, as the pain was too persistent... Shucks!!</p>
+        <p>I know this isn't a super satisfying end to the story, but to be honest, human bodies are complex, and I think that's part of the fun of being alive; things aren't guaranteed, which makes things exciting. I don't want to minimize the experience of pain -- and especially those who face unfair suffering -- but the reality is that all humans eventually die. It is my belief that acknowledging this can be a great way to appreciate the now!!</p>
+        <figure><img src="run_today.jpg" alt="Syl taking a selfie while running with family in a park" loading="lazy" decoding="async"><figcaption>Me, my Dad, and my brother enjoying a short run in 2026!</figcaption></figure>
+        <p>For those curious about where I'm at with running in 2026-- I have been honing my craft of finding new ways to engage with movement with my body, and new definitions of what it means to challenge myself. Most recently, I have experienced with a new challenge that seems to (knock on wood) be the perfect dose of daily movement-- running one mile a day. I have a little reminder in my Google calendar that I only move to the following day once I complete the challenge for that day, which seems to work well for me (as opposed to a recurring reminder). This amount of running -- with no pace goal in mind -- has been a lovely way to balance my PhD work at Columbia!</p>
+        <p>Anyways, the point is-- college running was a ton of fun, and I am very grateful for the folks who helped me along to reach my goals. Also, I have enjoyed the challenge of re-defining the joy I get through movement since having some hip pain.&nbsp;We all get old, and I think when your body let's you know it's time to move at a different speed, it is a great opportunity to learn more about yourself and about what it means to be human.&nbsp;That said, I'm grateful for the chase of speed I was afforded in college, and I won't rule out similar chases -- in whatever capacity they may be in -- in the future. :)</p>
       </div>
       </div>
     </div>
@@ -1009,6 +1030,8 @@ document.addEventListener('click', function(e){ var b = e.target.closest && e.ta
 })();
 </script>
 <!--I18N-->
+
+
 
 
 
